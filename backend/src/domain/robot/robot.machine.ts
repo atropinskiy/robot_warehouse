@@ -1,5 +1,3 @@
-import type { RobotContext, RobotEvent, RobotInput } from './robot.types';
-
 import { and, assertEvent, assign, setup } from 'xstate';
 import { assignRoute, clearRoute, reachWaypoint } from './robot.actions';
 import {
@@ -8,6 +6,8 @@ import {
   routeCompletes,
   routeContinues,
 } from './robot.guards';
+import type { RobotContext, RobotEvent, RobotInput } from './robot.types';
+
 
 export const robotMachine = setup({
   types: {
