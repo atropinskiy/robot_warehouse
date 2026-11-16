@@ -1,11 +1,15 @@
 import { createRobotActor } from './create-robot-actor';
-import { makePosition } from './position';
-import type { RobotId, RobotInput } from './robot.types';
+import type {
+  CoordinateX,
+  CoordinateY,
+  RobotId,
+  RobotInput,
+} from './robot.types';
 
 describe('createRobotActor', () => {
   const input: RobotInput = {
     id: 'robot-1' as RobotId,
-    position: makePosition(1, 1),
+    position: { x: 1 as CoordinateX, y: 1 as CoordinateY },
   };
 
   let actor: ReturnType<typeof createRobotActor>;
@@ -50,7 +54,7 @@ describe('createRobotActor', () => {
   it('creates independent actors with their own initial contexts', () => {
     const otherInput: RobotInput = {
       id: 'robot-2' as RobotId,
-      position: makePosition(2, 3),
+      position: { x: 2 as CoordinateX, y: 3 as CoordinateY },
     };
     const otherActor = createRobotActor(otherInput);
 
