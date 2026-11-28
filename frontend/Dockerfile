@@ -4,6 +4,6 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 
 RUN --mount=type=cache,id=pnpm-frontend,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile
+    HUSKY=0 pnpm install --frozen-lockfile
 COPY frontend/ ./
 CMD ["pnpm", "dev"]
