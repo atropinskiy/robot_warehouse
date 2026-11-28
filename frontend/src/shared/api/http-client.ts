@@ -1,3 +1,5 @@
+import { ApiError } from "./api-error";
+
 /**
  * Кастомный fetch для сгенерированного Orval-клиента.
  *
@@ -7,25 +9,6 @@
  */
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
-
-export class ApiError extends Error {
-  readonly status: number;
-  readonly body: unknown;
-
-  constructor(status: number, body: unknown) {
-    const message =
-      typeof body === "object" &&
-      body !== null &&
-      "message" in body &&
-      typeof (body as { message?: unknown }).message === "string"
-        ? ((body as { message: string }).message as string)
-        : `Ошибка запроса (${status})`;
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-    this.body = body;
-  }
-}
 
 let refreshPromise: Promise<boolean> | null = null;
 
@@ -53,28 +36,32 @@ function isAuthEndpoint(url: string): boolean {
   );
 }
 
+async function fetchWithSession(
+  input: RequestInfo | URL,
+  init?: RequestInit,
+): Promise<Response> {
+  const target = typeof input === "string" ? API_BASE_URL + input : input;
+  const url = target instanceof Request ? target.url : String(target);
+  const canRefresh = !isAuthEndpoint(url);
+  const retryTarget =
+    canRefresh && target instanceof Request ? target.clone() : target;
+
+  const options: RequestInit = { ...init, credentials: "include" };
+  const response = await fetch(target, options);
+
+  // Access-токен истёк — пробуем обновить и повторить исходный запрос.
+  if (response.status === 401 && canRefresh && (await tryRefresh())) {
+    return fetch(retryTarget, options);
+  }
+
+  return response;
+}
+
 export async function httpClient(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
-  const url =
-    typeof input === "string" ? `${API_BASE_URL}${input}` : input.toString();
-
-  const doFetch = () =>
-    fetch(url, {
-      ...init,
-      credentials: "include",
-    });
-
-  let res = await doFetch();
-
-  // Access-токен истёк — пробуем обновить и повторить исходный запрос.
-  if (res.status === 401 && !isAuthEndpoint(url)) {
-    const refreshed = await tryRefresh();
-    if (refreshed) {
-      res = await doFetch();
-    }
-  }
+  const res = await fetchWithSession(input, init);
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
@@ -84,8 +71,75 @@ export async function httpClient(
     } catch {
       // не JSON — оставляем текст
     }
-    throw new ApiError(res.status, body);
+    const error = new ApiError(res.status, body);
+    error.message =
+      typeof body === "object" &&
+      body !== null &&
+      "message" in body &&
+      typeof body.message === "string"
+        ? body.message
+        : `Ошибка запроса (${res.status})`;
+    throw error;
   }
 
   return res;
+}
+
+type RequestOptions = {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  signal?: AbortSignal;
+};
+
+type NoContentRequestOptions = RequestOptions & {
+  expectNoContent: true;
+};
+
+/**
+ * Запрос без тела в ответе (например, DELETE → 204): укажите expectNoContent.
+ */
+export function request(
+  path: string,
+  options: NoContentRequestOptions,
+): Promise<void>;
+/**
+ * Запрос с JSON в ответе. Для статуса 204 вернётся undefined,
+ * поэтому для таких ответов используйте перегрузку с expectNoContent.
+ */
+export function request<T>(
+  path: string,
+  options?: RequestOptions,
+): Promise<T | undefined>;
+
+export async function request(
+  path: string,
+  options?: RequestOptions & { expectNoContent?: boolean },
+): Promise<unknown> {
+  const hasBody = options?.body !== undefined;
+
+  const response = await fetchWithSession(path, {
+    method: options?.method ?? "GET",
+    headers: hasBody ? { "Content-Type": "application/json" } : undefined,
+    body: hasBody ? JSON.stringify(options.body) : undefined,
+    signal: options?.signal,
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    let body: unknown = text;
+
+    try {
+      body = JSON.parse(text);
+    } catch {
+      // Ответ не JSON (например, HTML): оставляем исходный текст
+    }
+
+    throw new ApiError(response.status, body);
+  }
+
+  if (response.status === 204 || options?.expectNoContent) {
+    return undefined;
+  }
+
+  return response.json();
 }
