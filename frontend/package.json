@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "node -e \"if (process.env.HUSKY !== '0') import('../.husky/bootstrap.mjs')\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
