@@ -1,0 +1,37 @@
+Generated with built-in image_gen. Design proposal for issue #61.
+
+Use case: ui-mockup.
+Create a polished high fidelity PNG design proposal for the existing Russian desktop application Robot Warehouse, an industrial warehouse robot simulation management dashboard. This is a FLAT SCREENSHOT of a real implementable desktop UI, not a photograph, not a presentation slide, no device frame, no perspective. Wide landscape canvas approximately 1800x1200. Crisp legible Cyrillic text, generous whitespace within a dense useful dashboard. Show the complete screen without cropping. All UI text in Russian except logo, usernames and IDs.
+
+MATCH THE EXISTING PROJECT DESIGN SYSTEM:
+background #0F1419, sidebar and cards #161D26, nested surfaces #1E2732, 1px borders #2A3542, primary text #E6EDF3, muted #8B98A8. Primary accent signal orange #FF8A1F. Semantic green #3DDC84 completed, blue #4C9AFF busy, yellow #FFC53D waiting, red #FF5A5F error. Rounded cards 10-14px. No heavy shadows, no gradients except extremely subtle area chart fill. No purple, no neon glows or decorative illustrations.
+Typography closely match Unbounded (wide geometric Cyrillic) for page title at 30px bold and two-line uppercase logo, Inter for all UI labels/body at 14px, headings 16px semibold, small labels 12px, JetBrains Mono for KPI values at 30px medium and IDs/time/numbers at 12px. Do not use display font on every card title.
+
+APP CHROME: 248px full-height left sidebar with subtle right border. At top a small orange warehouse robot icon and two-line logo "ROBOT" in pale text, "WAREHOUSE" orange. Vertically spaced thin outline Lucide-style icons and navigation items: "Склады" with count 3, "Диспетчерская", "Редактор карты", "Задания" with count 14, "История", "Статистика". Statistics is selected with a low-opacity orange rounded rectangle and orange icon/text. Then overline "КОМАНДА" followed by "Участники" and "AI-помощник". Bottom sidebar settings "Настройки" and bordered account box with circular initials "ОП", name "Оператор", small role "Администратор".
+Main content area padding 32px and 20px card gaps. Top utility row: search field "Поиск склада, робота, задания…" with "Ctrl K" shortcut, right small bell button and date "25 ноября 2026". Fine divider.
+
+PAGE HEADER: title "Статистика" with small outlined badge "Демо-данные". Muted subtitle "Работа роботов и выполнение заданий за выбранный период." On right unobtrusive outlined button download icon "Экспорт".
+Below a neat one-line filter toolbar: warehouse dropdown "Все склады", segmented period control "Сегодня" "7 дней" "30 дней", "7 дней" selected orange, outlined calendar field "19–25 ноя 2026". To right tiny muted comparison caption "Сравнение с предыдущими 7 днями".
+
+FOUR EQUAL KPI CARDS across width, subtle monochrome outline icon top right on each:
+1 "Роботы в работе" with large "9 / 11", supporting "Участвовали за период", footer muted "82% парка" and very thin blue horizontal progress track.
+2 "Выполнено заданий", large "1 248", green upward arrow "+18,2%" followed muted "за период", tiny orange sparkline right.
+3 "Среднее время задания", large "4м 32с", green downward arrow "−12,4%" followed muted "быстрее", tiny subtle blue sparkline.
+4 "Самый активный пользователь", circle initials "АТ", prominent username "atropinskiy" in Inter semibold, smaller "386 созданных заданий", tiny orange trophy icon and muted "31% от всех за период".
+
+MIDDLE ROW two charts sharing same height approx 310px, left 2/3 width right 1/3 width:
+LEFT CARD: heading "Динамика выполнения заданий", muted subtitle "Завершённые задания по дням". Compact legend upper right orange dot "Текущий период", grey dashed line "Предыдущий". Beautiful precise orange line chart with subtle orange area fill, fine horizontal grid, axis ticks 0 60 120 180 240; dates 19 ноя, 20 ноя, 21 ноя, 22 ноя, 23 ноя, 24 ноя, 25 ноя. Orange series values exactly 142,168,175,160,203,214,186, so sum 1248. Muted dashed previous-period curve below orange on most dates, values roughly 130,140,155,143,165,172,151. Highlight selected point at 24 ноя with tiny orange dot and compact dark tooltip "24 ноя · 214 заданий". Smooth restrained curves and clear axes; chart should occupy most of card body.
+RIGHT CARD: heading "Занятость роботов", subtitle "Максимум одновременно в работе". Seven neat blue vertical bars with max values 6,7,8,7,9,8,7. Seven date labels 19,20,21,22,23,24,25 ноя. Horizontal dashed capacity reference at 11 with small label "Всего 11". Small muted summary underneath "Пиковая загрузка — 9 из 11 роботов". Bars have modest rounded top corners and no gradients.
+
+LOWER ROW same 2/3 and 1/3 proportions, approx 320px:
+LEFT CARD: heading "История заданий", subtle count chip "1 248", right link "Все задания →". Table with generous row spacing and horizontal separators. Columns "Задание", "Маршрут", "Робот", "Время", "Статус". Five clean rows:
+"#T-1248" | "Приёмка → Упаковка" | "Мул-01" | "4м 12с" | green badge "Выполнено"
+"#T-1247" | "Стеллаж A → Отгрузка" | "Штабелёр-02" | "5м 08с" | green badge "Выполнено"
+"#T-1246" | "Зона B → Сортировка" | "Сборщик-03" | "3м 46с" | green badge "Выполнено"
+"#T-1245" | "Приёмка → Стеллаж C" | "Мул-04" | "—" | blue badge "В работе"
+"#T-1244" | "Упаковка → Отгрузка" | "Мул-01" | "—" | red badge "Ошибка"
+Tiny muted secondary line under each ID with time 14:02,13:58,13:54,13:51,13:48 respectively. Status badges have very faint tinted background, colored dot and text.
+RIGHT CARD: heading "Время выполнения", subtitle "В среднем по типам заданий". Three horizontal bars with label and right aligned duration, muted tracks and restrained orange fills: "Перемещение" "3м 18с", "Комплектация" "4м 52с", "Погрузка" "6м 10с". Bottom fine divider then small clock icon, muted "От назначения до завершения"; smaller explanatory "Только выполненные задания".
+
+At very bottom a small subdued line "Данные демонстрационные · Часовой пояс: Москва (UTC+3)".
+Prioritize professional product design, clear visual hierarchy, realistic frontend spacing, consistent typography, readability and calm technical dashboard feeling. Keep the exact palette and existing application identity. No marketing hero, no sci-fi ornamentation, no huge decorative text. Render a single cohesive polished screen.

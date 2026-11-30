@@ -1,0 +1,54 @@
+Generated with built-in image_gen. Reference: statistics-dashboard-v1.png.
+
+Use case: ui-mockup.
+Edit the supplied Russian Robot Warehouse dashboard into a substantially calmer, more refined design. The reference image is the CURRENT design to improve. Preserve its product identity, exact palette, Russian language, content domain and typeface roles, but REPLACE the dense equal-card dashboard composition entirely. User feedback: too busy, too much generic AI dashboard styling. They specifically allow vertical scrolling. Produce ONE polished PNG full-page desktop screenshot of a scrollable page, approximately 1600px wide by 1800px tall, not a mobile screen. This should show a viewport's worth of overview at the top, and lower sections reached by scrolling. No browser/device frame or perspective.
+
+DESIGN DIRECTION:
+Quiet, carefully typeset industrial analytics software. Generous breathing room, strong hierarchy, unusually disciplined restraint. Group information with alignment and 48-72px vertical space. Almost no card outlines. Large areas of flat background. Subtle section dividers only. Do not enclose every group in rounded boxes. Do not fill every empty area. No gradients, shadows, glow, texture, trophies, mini sparklines, repeated icons in metric corners, big colored pills, decorative progress tracks, or shiny buttons. One orange data series is the main visual focus; use blue only for robot activity further down. Don't make every number and every heading bold. Legible mid-gray supporting text, not excessively faint.
+
+EXISTING PROJECT:
+Flat background #0F1419, quiet sidebar #161D26, secondary fill #1E2732, very subtle divider #2A3542, off-white text #E6EDF3, secondary #8B98A8. Signal orange #FF8A1F for selected nav and main chart. Blue #4C9AFF for busy robots. Green #3DDC84 only in a few tiny status dots and one small improvement annotation.
+Use Unbounded-style wide geometric Cyrillic only for the logo and page title. Page title 30px medium, not extra-heavy. Inter-style UI 14-16px normal/medium; section titles 18px semibold. JetBrains Mono-style monospaced metrics 40-48px medium; table IDs and durations 13px regular. Avoid excessive boldness.
+
+LAYOUT:
+Full-page desktop screenshot with a narrow persistent-looking left sidebar of 224px and main content inset 64px on left and right. Main content about 1248px wide. Overall calm consistent grid. All relevant content in the long screenshot, not squeezed into the first viewport.
+
+SIDEBAR:
+At top a small simple orange outline warehouse mark beside compact two-line wordmark "ROBOT / WAREHOUSE". Keep branding modest, not huge. Nav icons 17px, text 14px, row spacing 44px. Items "Склады", "Диспетчерская", "Редактор карты", "Задания", "История", "Статистика". Active Statistics is orange text with a thin orange left marker and very faint background, not a bright filled button. Then small label "КОМАНДА", items "Участники", "AI-помощник". No notification count badges. Account and settings located around y=850 in sidebar, suggesting the bottom of initial viewport; blank sidebar continues below in the full-page capture. Simple circle initials "ОП", "Оператор", and quiet settings icon, no outlined account box.
+
+MAIN TOP:
+No global search bar or notification toolbar, no export button. Start at y=64 with a small muted breadcrumb "Обзор / Статистика". Around y=105 large title "Статистика". A single quiet inline note "Демонстрационные данные" in muted 12px at top right.
+Under title at y=170 short subtitle "Как работает ваш склад".
+A restrained filter row at y=220, with left dropdown "Все склады" and right date range "19–25 ноября 2026" plus small calendar icon. Beside range simple period tabs "Неделя" selected with thin orange underline and "Месяц" muted. Use minimal flat controls, no heavy button boxes.
+
+SUMMARY y=300–455:
+Three metrics laid out in a spacious horizontal row directly on the page background, no cards. First metric is wider:
+label "Выполнено заданий"
+large off-white monospaced "1 248"
+small green "+18,2%" and muted "к прошлой неделе".
+Second metric label "Роботов участвовало", value "9" with smaller muted "/ 11", sublabel "за выбранную неделю".
+Third metric label "Среднее время", value "4м 32с", sublabel "на выполненное задание".
+Very subtle vertical dividers between metric groups optional, no icons or sparklines.
+
+MAIN CHART y=490–900:
+Title on left "Выполнение заданий"; right tiny single legend orange short line "За день".
+Large wide, airy line chart directly on flat background, no rounded panel. Plot height around 260px with substantial interior margins. Fine orange 2px line, no area fill, no dots on all points, no hover tooltip. Exact points: 142,168,175,160,203,214,186 for 19–25 November. Deliberate smooth but accurate interpolation. Only final point has a tiny dot and number "186" beside it. Horizontal grid extremely subtle, only 0,100,200 labels; seven date labels "19 ноя" through "25 ноя". Chart line conveys the hero visual without decoration.
+Under chart a quiet one-line observation "Пик недели — 214 заданий в понедельник, 24 ноября." IMPORTANT calendar correction: 24 November 2026 is Tuesday, so instead use exact safe text "Пик недели — 214 заданий, 24 ноября." No insight card, no icon.
+
+LOWER SECTION STARTS BELOW INITIAL VIEWPORT, y=970–1320:
+A fine horizontal dividing rule and 52px whitespace. Two asymmetric columns, robot chart ~65%, person block ~35%, generous gap.
+LEFT heading "Занятость роботов", sublabel "Максимум одновременно в работе". Compact blue vertical bar chart, 7 bars, values 6,7,8,7,9,8,7, corresponding dates 19–25. The inactive six bars are muted slate blue; only the peak 9 bar is brighter blue. Flat bars with slightly rounded tops, plenty of spacing, no outlines or gradients. No numbers on every bar; only peak label "9". Tiny muted axis 0,5,10. Below "11 роботов в парке" muted.
+RIGHT heading "Активность команды". Small muted label "Больше всего созданных заданий". Feature a small flat neutral initials avatar "АТ", then username "atropinskiy" at 20px medium. Below prominent monospaced "386" and smaller "заданий". A simple divider then two understated rows: "m.ivanova" right "294"; "d.petrov" right "218". No medals, crown, trophy, colored avatars, rank badges or decorative bar chart.
+
+HISTORY y=1390–1740:
+Full-width section with heading "История заданий" and right text link "Все задания →" in pale gray, no orange CTA.
+Flat unboxed table, no filled table-header strip, only faint horizontal separators and spacious 56px rows. Muted column labels "Задание", "Маршрут", "Робот", "Длительность", "Статус".
+Four rows:
+"#T-1248" | "Приёмка → Упаковка" | "Мул-01" | "4м 12с" | tiny green dot + plain neutral text "Выполнено"
+"#T-1247" | "Стеллаж A → Отгрузка" | "Штабелёр-02" | "5м 08с" | tiny green dot + plain neutral text "Выполнено"
+"#T-1246" | "Зона B → Сортировка" | "Сборщик-03" | "3м 46с" | tiny green dot + plain neutral text "Выполнено"
+"#T-1245" | "Приёмка → Стеллаж C" | "Мул-04" | "—" | tiny blue dot + neutral text "В работе"
+No pill backgrounds, no time subrows or extra icons.
+Footer tiny muted "Время указано по Москве · UTC+3", with ample bottom space.
+
+Render all Cyrillic text clearly. The result must feel lighter and more intentional than the reference despite staying dark. The main task is hierarchy and whitespace, not adding new ornament. Preserve all five requested metric themes across the scrollable page: robot participation, tasks dynamics, history, most active user, average task duration.
