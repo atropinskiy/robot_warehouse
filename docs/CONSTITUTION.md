@@ -12,7 +12,7 @@
 
 ### Встречи и мини-демо
 
-4. Все встречи команды планируются в общем календаре.
+4. Все встречи команды планируются в [общем календаре](https://calendar.google.com/calendar/u/0?cid=YzIwZGMwYWJmOWQ0NDZkMzljMzlmZTA5MjE1ODNhYjAwMGZiMjYzNGQ4MDUxZTRjNmRiNDdjZTkwNDcyOTU4MEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t).
 5. На каждой встрече по синхронизации команда проводит мини-демо и показывает текущие результаты работы.
 
 ### Ветки и коммиты
