@@ -1,10 +1,22 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
+const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  ...(apiProxyTarget && {
+    async rewrites() {
+      return [
+        { source: "/api/:path*", destination: `${apiProxyTarget}/:path*` },
+      ];
+    },
+  }),
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components / Partial Prefetching отключены: instant-navigation
+  // валидация ругается на сегменты, которые рендерятся только после
+  // проверки сессии на клиенте (auth-гейты в layout'ах).
+  cacheComponents: false,
+  partialPrefetching: false,
   turbopack: {
     rules: {
       // Tailwind обрабатывает точку входа; CSS Modules оставляем штатному загрузчику Next.js.
