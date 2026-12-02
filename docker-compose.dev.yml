@@ -14,10 +14,16 @@ services:
     restart: unless-stopped
 
   backend:
+    # для удобства можно хранить переменные в .env в корне проекта
+    # env_file:
+    #   - .env
     build:
       context: .
       dockerfile: backend/Dockerfile
     container_name: nestjs-backend-dev
+    pre_start:
+      - command: ["pnpm", "exec", "prisma", "generate"]
+      - command: ["pnpm", "exec", "prisma", "db", "push"] 
     ports:
       - "4000:3000" # Оставляем прямой доступ для тестов
     environment:
