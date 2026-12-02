@@ -48,12 +48,16 @@ services:
         - path: ./backend/src
           action: sync
           target: /app/backend/src
+          initial_sync: true
         - path: ./backend/package.json
           action: rebuild
+          initial_sync: true
         - path: ./backend/pnpm-lock.yaml
           action: rebuild
+          initial_sync: true
         - path: ./backend/Dockerfile
           action: rebuild
+          initial_sync: true
 
   frontend:
     build:
@@ -90,23 +94,31 @@ services:
         - path: ./frontend/src
           action: sync
           target: /app/frontend/src
+          initial_sync: true
         - path: ./frontend/public
           action: sync
           target: /app/frontend/public
+          initial_sync: true
         - path: ./frontend/next.config.ts
           action: sync+restart
           target: /app/frontend/next.config.ts
+          initial_sync: true
         - path: ./frontend/tsconfig.json
           action: sync+restart
           target: /app/frontend/tsconfig.json
+          initial_sync: true
         - path: ./frontend/package.json
           action: rebuild
+          initial_sync: true
         - path: ./frontend/pnpm-lock.yaml
           action: rebuild
+          initial_sync: true
         - path: ./frontend/pnpm-workspace.yaml
           action: rebuild
+          initial_sync: true
         - path: ./frontend/Dockerfile
           action: rebuild
+          initial_sync: true
   db:
     image: postgres:18-alpine
     container_name: postgres-dev
