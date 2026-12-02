@@ -58,6 +58,14 @@ services:
         - path: ./backend/Dockerfile
           action: rebuild
           initial_sync: true
+        - path: ./backend/prisma
+          action: sync+restart
+          target: /app/backend/prisma
+          initial_sync: true
+        - path: ./backend/generated
+          action: sync+restart
+          target: /app/backend/generated
+          initial_sync: true
 
   frontend:
     build:
