@@ -153,3 +153,56 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# IDE / editors
+# JetBrains (WebStorm, IntelliJ, PyCharm, Fleet)
+.idea/
+.fleet/
+*.iml
+
+# VS Code
+.vscode/
+.history/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+.factorypath
+.recommenders/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Neovim
+*.swp
+*.swo
+*.un~
+Session.vim
+Sessionx.vim
+.netrwhist
+
+# Emacs
+*~
+[#]*#
+.#*
+
+# Xcode
+xcuserdata/
+*.xcworkspace
+*.playground/
