@@ -1,6 +1,8 @@
 import {
   fromRobotIdDto,
   makePosition,
+  RobotDirection,
+  RobotModel,
   RobotState,
 } from "@robot-warehouse/common-types";
 import type { Robot } from "./types";
@@ -10,8 +12,8 @@ export const mockRobots: Robot[] = [
   {
     id: fromRobotIdDto("mule-01"),
     name: "Мул-01",
-    model: "mule",
-    direction: "right",
+    model: RobotModel.mule,
+    direction: RobotDirection.right,
     position: makePosition(4, 7),
     status: RobotState.moving,
     note: "Приёмка → Упаковка",
@@ -19,8 +21,8 @@ export const mockRobots: Robot[] = [
   {
     id: fromRobotIdDto("lifter-02"),
     name: "Штабелёр-02",
-    model: "lifter",
-    direction: "down",
+    model: RobotModel.lifter,
+    direction: RobotDirection.down,
     position: makePosition(12, 3),
     status: RobotState.atWaypoint,
     note: "Путь занят, ждёт",
@@ -28,8 +30,8 @@ export const mockRobots: Robot[] = [
   {
     id: fromRobotIdDto("picker-03"),
     name: "Сборщик-03",
-    model: "picker",
-    direction: "left",
+    model: RobotModel.picker,
+    direction: RobotDirection.left,
     position: makePosition(9, 15),
     status: RobotState.idle,
     note: "Без задания",
@@ -37,8 +39,8 @@ export const mockRobots: Robot[] = [
   {
     id: fromRobotIdDto("mule-04"),
     name: "Мул-04",
-    model: "mule",
-    direction: "up",
+    model: RobotModel.mule,
+    direction: RobotDirection.up,
     position: makePosition(17, 11),
     status: RobotState.stopped,
     note: "Остановлен вручную",

@@ -1,3 +1,4 @@
+import { RobotState } from '@robot-warehouse/common-types';
 import { createRobotActor } from './create-robot-actor';
 import { makePosition } from './position';
 import type { RobotId, RobotInput } from './robot.types';
@@ -32,7 +33,7 @@ describe('createRobotActor', () => {
   it('starts in idle and remains active', () => {
     actor.start();
 
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().status).toBe('active');
   });
 

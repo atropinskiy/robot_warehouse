@@ -1,3 +1,4 @@
+import { RobotDirection, RobotModel } from "@robot-warehouse/common-types";
 import type { Warehouse } from "./types";
 
 // TODO: заменить на данные из API складов (F5.5).
@@ -12,10 +13,10 @@ export const mockWarehouses: Warehouse[] = [
     size: { width: 20, height: 20 },
     previewSeed: 3,
     previewRobots: [
-      { model: "mule", direction: "right" },
-      { model: "lifter", direction: "down" },
-      { model: "picker", direction: "left" },
-      { model: "mule", direction: "up" },
+      { model: RobotModel.mule, direction: RobotDirection.right },
+      { model: RobotModel.lifter, direction: RobotDirection.down },
+      { model: RobotModel.picker, direction: RobotDirection.left },
+      { model: RobotModel.mule, direction: RobotDirection.up },
     ],
   },
   {
@@ -28,9 +29,9 @@ export const mockWarehouses: Warehouse[] = [
     size: { width: 20, height: 20 },
     previewSeed: 11,
     previewRobots: [
-      { model: "picker", direction: "down" },
-      { model: "mule", direction: "left" },
-      { model: "lifter", direction: "up" },
+      { model: RobotModel.picker, direction: RobotDirection.down },
+      { model: RobotModel.mule, direction: RobotDirection.left },
+      { model: RobotModel.lifter, direction: RobotDirection.up },
     ],
   },
   {
@@ -43,8 +44,8 @@ export const mockWarehouses: Warehouse[] = [
     size: { width: 20, height: 20 },
     previewSeed: 27,
     previewRobots: [
-      { model: "lifter", direction: "right" },
-      { model: "mule", direction: "down" },
+      { model: RobotModel.lifter, direction: RobotDirection.right },
+      { model: RobotModel.mule, direction: RobotDirection.down },
     ],
   },
 ];

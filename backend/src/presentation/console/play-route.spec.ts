@@ -1,3 +1,4 @@
+import { RobotState } from '@robot-warehouse/common-types';
 import { createActor } from 'xstate';
 import { makePosition } from '../../domain/robot/position';
 import { robotMachine } from '../../domain/robot/robot.machine';
@@ -22,7 +23,7 @@ describe('playRoute', () => {
     const actualContexts: string[] = [];
     const send = jest.spyOn(actor, 'send');
     const waitForMove = jest.fn(() => {
-      expect(actor.getSnapshot().value).toBe('moving');
+      expect(actor.getSnapshot().value).toBe(RobotState.moving);
       return Promise.resolve();
     });
 
@@ -112,13 +113,13 @@ describe('playRoute', () => {
       waitForMove,
     });
 
-    expect(actor.getSnapshot().value).toBe('moving');
+    expect(actor.getSnapshot().value).toBe(RobotState.moving);
     expect(actor.getSnapshot().context.position).toEqual(makePosition(1, 1));
 
     finishMove();
     await playing;
 
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().context.route).toEqual([]);
   });
 
@@ -184,7 +185,7 @@ describe('playRoute', () => {
       });
 
       await jest.advanceTimersByTimeAsync(1999);
-      expect(actor.getSnapshot().value).toBe('moving');
+      expect(actor.getSnapshot().value).toBe(RobotState.moving);
       expect(actor.getSnapshot().context.position).toEqual(makePosition(1, 1));
 
       await jest.advanceTimersByTimeAsync(1);
@@ -192,7 +193,7 @@ describe('playRoute', () => {
 
       await jest.runAllTimersAsync();
       await playing;
-      expect(actor.getSnapshot().value).toBe('idle');
+      expect(actor.getSnapshot().value).toBe(RobotState.idle);
       expect(actor.getSnapshot().context.route).toEqual([]);
     } finally {
       jest.useRealTimers();

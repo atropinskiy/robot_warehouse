@@ -1,3 +1,4 @@
+import { RobotState } from '@robot-warehouse/common-types';
 import { createActor } from 'xstate';
 import type { ActorRefFrom } from 'xstate';
 import { makePosition } from './position';
@@ -30,7 +31,7 @@ describe('robotMachine', () => {
   });
 
   it('completes one circular route and remains idle at the starting position', () => {
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().context).toEqual({ ...input, route: [] });
 
     actor.send({
@@ -38,11 +39,11 @@ describe('robotMachine', () => {
       robotId: 'robot-2' as RobotId,
       route,
     });
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().context.route).toEqual([]);
 
     actor.send({ type: 'robot.route.assign', robotId: input.id, route });
-    expect(actor.getSnapshot().value).toBe('atWaypoint');
+    expect(actor.getSnapshot().value).toBe(RobotState.atWaypoint);
     expect(actor.getSnapshot().context).toEqual({ ...input, route });
 
     const reachedPositions: Position[] = [];
@@ -50,14 +51,14 @@ describe('robotMachine', () => {
 
     for (const [index, waypoint] of route.entries()) {
       actor.send({ type: 'robot.move.start' });
-      expect(actor.getSnapshot().value).toBe('moving');
+      expect(actor.getSnapshot().value).toBe(RobotState.moving);
       expect(actor.getSnapshot().context.position).toEqual(previousPosition);
       expect(actor.getSnapshot().context.route).toEqual(route.slice(index));
 
       actor.send({ type: 'robot.waypoint.reached' });
       const snapshot = actor.getSnapshot();
       expect(snapshot.value).toBe(
-        index === route.length - 1 ? 'idle' : 'atWaypoint',
+        index === route.length - 1 ? RobotState.idle : RobotState.atWaypoint,
       );
       expect(snapshot.context.position).toEqual(waypoint);
       expect(snapshot.context.route).toEqual(route.slice(index + 1));
@@ -76,7 +77,7 @@ describe('robotMachine', () => {
 
     actor.send({ type: 'robot.move.start' });
     actor.send({ type: 'robot.waypoint.reached' });
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().context).toEqual({ ...input, route: [] });
   });
 
@@ -84,19 +85,19 @@ describe('robotMachine', () => {
     actor.send({ type: 'robot.route.assign', robotId: input.id, route });
     actor.send({ type: 'robot.pause', robotId: input.id });
 
-    expect(actor.getSnapshot().value).toBe('paused');
+    expect(actor.getSnapshot().value).toBe(RobotState.paused);
     expect(actor.getSnapshot().context).toEqual({ ...input, route });
 
     actor.send({ type: 'robot.move.start' });
-    expect(actor.getSnapshot().value).toBe('paused');
+    expect(actor.getSnapshot().value).toBe(RobotState.paused);
     expect(actor.getSnapshot().context).toEqual({ ...input, route });
 
     actor.send({ type: 'robot.resume', robotId: input.id });
-    expect(actor.getSnapshot().value).toBe('atWaypoint');
+    expect(actor.getSnapshot().value).toBe(RobotState.atWaypoint);
 
     actor.send({ type: 'robot.move.start' });
     actor.send({ type: 'robot.waypoint.reached' });
-    expect(actor.getSnapshot().value).toBe('atWaypoint');
+    expect(actor.getSnapshot().value).toBe(RobotState.atWaypoint);
     expect(actor.getSnapshot().context).toEqual({
       id: input.id,
       position: makePosition(2, 1),
@@ -115,16 +116,16 @@ describe('robotMachine', () => {
       position: makePosition(2, 1),
       route: [],
     };
-    expect(actor.getSnapshot().value).toBe('stopped');
+    expect(actor.getSnapshot().value).toBe(RobotState.stopped);
     expect(actor.getSnapshot().context).toEqual(stoppedContext);
 
     actor.send({ type: 'robot.resume', robotId: input.id });
     actor.send({ type: 'robot.route.assign', robotId: input.id, route });
-    expect(actor.getSnapshot().value).toBe('stopped');
+    expect(actor.getSnapshot().value).toBe(RobotState.stopped);
     expect(actor.getSnapshot().context).toEqual(stoppedContext);
 
     actor.send({ type: 'robot.reset', robotId: input.id });
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().context).toEqual(stoppedContext);
   });
 });
