@@ -50,3 +50,18 @@ export const WithError: Story = {
     onRetry: () => {},
   },
 };
+
+export const StaleWithError: Story = {
+  args: {
+    isError: true,
+    metrics: {
+      cpuUsagePercent: 42,
+      memoryUsagePercent: 68,
+      memoryUsedGb: 10.9,
+      memoryTotalGb: 16,
+      activeUsers: 14,
+      updatedAt: "2026-12-02T14:02:41.000Z",
+    },
+    onRetry: () => {},
+  },
+};

@@ -71,4 +71,30 @@ describe("ServerHealthView", () => {
     fireEvent.click(screen.getByRole("button", { name: /повторить/i }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+  it("Сохраняет последние известные метрики при ошибке фонового обновления", () => {
+    const onRetry = vi.fn();
+    render(
+      <ServerHealthView
+        isError
+        onRetry={onRetry}
+        metrics={{
+          cpuUsagePercent: 42,
+          memoryUsagePercent: 68,
+          activeUsers: 14,
+          updatedAt: "2026-12-02T14:02:41.000Z",
+        }}
+      />,
+    );
+
+    expect(screen.getByText("42%")).toBeInTheDocument();
+    expect(screen.getByText("68%")).toBeInTheDocument();
+    expect(screen.getByText("14")).toBeInTheDocument();
+    expect(
+      screen.getByText(/показаны последние известные данные/i),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /повторить/i }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
 });
