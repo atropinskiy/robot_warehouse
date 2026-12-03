@@ -1,6 +1,13 @@
 # Local runtime version manager configuration
 /.tool-versions
 
+# Local developer settings
+.idea/
+.vscode/
+.mcp.json
+*.local.code-workspace
+compose.local.yml
+
 # Logs
 logs
 *.log
@@ -156,12 +163,10 @@ vite.config.ts.timestamp-*
 
 # IDE / editors
 # JetBrains (WebStorm, IntelliJ, PyCharm, Fleet)
-.idea/
 .fleet/
 *.iml
 
 # VS Code
-.vscode/
 .history/
 
 # Visual Studio
@@ -206,3 +211,89 @@ Sessionx.vim
 xcuserdata/
 *.xcworkspace
 *.playground/
+
+# Local AI harness directories and installed skills across the monorepo
+.adal/
+.agents/
+.aider-desk/
+.amazonq/
+.augment/
+.autohand/
+.bob/
+.claude/
+.cline/
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.codestudio/
+.codex/
+.commandcode/
+.continue/
+.cortex/
+.crush/
+.cursor/
+.devin/
+.factory/
+.forge/
+.gemini/
+.goose/
+.grok/
+.hermes/
+.iflow/
+.inferencesh/
+.jazz/
+.junie/
+.kilo/
+.kilocode/
+.kimchi/
+.kiro/
+.kode/
+.lingma/
+.mcpjam/
+.minimax/
+.moxby/
+.mux/
+.neovate/
+.ona/
+.opencode/
+.openhands/
+.pi/
+.pochi/
+.qoder/
+.qwen/
+.reasonix/
+.roo/
+.rovodev/
+.tabnine/
+.terramind/
+.tinycloud/
+.trae/
+.vibe/
+.windsurf/
+.zcode/
+.zencoder/
+**/.posit/assistant/skills/
+skills-lock.json
+
+# AI agent instruction files
+AGENT.md
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+QWEN.md
+SKILL.md
+.clinerules
+.cursorrules
+.kilocoderules
+.roorules
+.windsurfrules
+**/.github/copilot-instructions.md
+
+# GitHub Copilot harness directories
+**/.github/agents/
+**/.github/hooks/
+**/.github/instructions/
+**/.github/prompts/
+**/.github/skills/
