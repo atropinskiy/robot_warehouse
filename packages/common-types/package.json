@@ -5,5 +5,12 @@
   "types": "./index.ts",
   "dependencies": {
     "@robot-warehouse/type-utils": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "default": "./src/robot.ts"
+    },
+    "./warehouse": "./src/warehouse.ts"
   }
 }

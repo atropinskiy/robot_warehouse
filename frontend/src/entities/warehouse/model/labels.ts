@@ -1,12 +1,15 @@
-import type { WarehouseRole, WarehouseStatus } from "./types";
+import {
+  WarehouseRole,
+  WarehouseStatus,
+} from "@robot-warehouse/common-types/warehouse";
 
 export const warehouseStatusLabel: Record<WarehouseStatus, string> = {
-  running: "Симуляция идёт",
-  paused: "Пауза",
-  stopped: "Остановлен",
+  [WarehouseStatus.running]: "Симуляция идёт",
+  [WarehouseStatus.paused]: "Пауза",
+  [WarehouseStatus.stopped]: "Остановлен",
 };
 
 export const warehouseRoleLabel: Record<WarehouseRole, string> = {
-  owner: "Владелец",
-  observer: "Наблюдатель",
+  [WarehouseRole.owner]: "Владелец",
+  [WarehouseRole.observer]: "Наблюдатель",
 };
