@@ -1,8 +1,9 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { ExtractJwt, Strategy } from 'passport-jwt';
+import { Strategy } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
 import { DbService } from '../../db/db.service';
+import { readAuthCookie, type AuthRequest } from '../auth-request';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -11,11 +12,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private dbService: DbService,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromExtractors([
-        (request) => {
-          return request?.cookies?.access_token;
-        },
-      ]),
+      jwtFromRequest: (request: AuthRequest | undefined) =>
+        readAuthCookie(request, 'access_token') || null,
       ignoreExpiration: false,
       secretOrKey: configService.get<string>('JWT_SECRET') || 'your-secret-key',
     });
