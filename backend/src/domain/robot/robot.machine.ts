@@ -1,3 +1,4 @@
+import { RobotState } from '@robot-warehouse/common-types';
 import { and, assertEvent, assign, setup } from 'xstate';
 import { assignRoute, clearRoute, reachWaypoint } from './robot.actions';
 import {
@@ -7,7 +8,6 @@ import {
   routeContinues,
 } from './robot.guards';
 import type { RobotContext, RobotEvent, RobotInput } from './robot.types';
-
 
 export const robotMachine = setup({
   types: {
@@ -34,76 +34,76 @@ export const robotMachine = setup({
   },
 }).createMachine({
   id: 'robot',
-  initial: 'idle',
+  initial: RobotState.idle,
   context: ({ input }) => ({
     id: input.id,
     position: input.position,
     route: [],
   }),
   states: {
-    idle: {
+    [RobotState.idle]: {
       on: {
         'robot.route.assign': {
           guard: and(['command.own', 'route.isValid']),
-          target: 'atWaypoint',
+          target: RobotState.atWaypoint,
           actions: 'assignRoute',
         },
       },
     },
-    atWaypoint: {
+    [RobotState.atWaypoint]: {
       on: {
         'robot.move.start': {
           guard: 'route.hasWaypoint',
-          target: 'moving',
+          target: RobotState.moving,
         },
         'robot.pause': {
           guard: 'command.own',
-          target: 'paused',
+          target: RobotState.paused,
         },
         'robot.stop': {
           guard: 'command.own',
-          target: 'stopped',
+          target: RobotState.stopped,
           actions: 'clearRoute',
         },
       },
     },
-    moving: {
+    [RobotState.moving]: {
       on: {
         'robot.waypoint.reached': [
           {
             guard: 'route.continues',
-            target: 'atWaypoint',
+            target: RobotState.atWaypoint,
             actions: ['reachWaypoint', 'notifyMoveCompleted'],
           },
           {
             guard: 'route.completes',
-            target: 'idle',
+            target: RobotState.idle,
             actions: ['reachWaypoint', 'notifyMoveCompleted'],
           },
         ],
       },
     },
-    paused: {
+    [RobotState.paused]: {
       on: {
         'robot.resume': {
           guard: and(['command.own', 'route.hasWaypoint']),
-          target: 'atWaypoint',
+          target: RobotState.atWaypoint,
         },
         'robot.pause': {
           guard: 'command.own',
         },
         'robot.stop': {
           guard: 'command.own',
-          target: 'stopped',
+          target: RobotState.stopped,
           actions: 'clearRoute',
         },
       },
     },
-    stopped: {
+    [RobotState.stopped]: {
       on: {
         'robot.reset': {
           guard: 'command.own',
-          target: 'idle',
+          target: RobotState.idle,
         },
         'robot.stop': {
           guard: 'command.own',

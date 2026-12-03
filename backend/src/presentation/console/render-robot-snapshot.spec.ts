@@ -1,5 +1,6 @@
 import { makePosition } from '../../domain/robot/position';
 import type { RobotId } from '../../domain/robot/robot.types';
+import { RobotState } from '@robot-warehouse/common-types';
 import { renderRobotSnapshot } from './render-robot-snapshot';
 import type { RobotSnapshot } from './render-robot-snapshot';
 
@@ -31,9 +32,9 @@ describe('renderRobotSnapshot', () => {
   });
 
   it.each<{ state: RobotSnapshot['value']; symbol: string }>([
-    { state: 'idle', symbol: 'L' },
-    { state: 'atWaypoint', symbol: 'O' },
-    { state: 'moving', symbol: 'O' },
+    { state: RobotState.idle, symbol: 'L' },
+    { state: RobotState.atWaypoint, symbol: 'O' },
+    { state: RobotState.moving, symbol: 'O' },
     { state: 'paused', symbol: 'P' },
     { state: 'stopped', symbol: 'S' },
   ])('uses $symbol to display the actual $state state', ({ state, symbol }) => {
