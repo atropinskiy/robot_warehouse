@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "postinstall": "node -e \"if (process.env.HUSKY !== '0') import('../.husky/bootstrap.mjs')\"",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -49,6 +48,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@robot-warehouse/common-types": "workspace:*",
     "concurrently": "^10.0.7",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",

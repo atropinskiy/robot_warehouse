@@ -1,3 +1,8 @@
+packages:
+  - frontend
+  - backend
+  - 'packages/*'
+
 allowBuilds:
   '@parcel/watcher': false
   '@prisma/engines': true
@@ -5,4 +10,7 @@ allowBuilds:
   bcrypt: true
   esbuild: true
   prisma: true
+  sharp: false
+  unrs-resolver: false
+
 strictDepBuilds: false

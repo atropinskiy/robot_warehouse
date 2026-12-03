@@ -1,0 +1,6 @@
+{
+  "name": "@robot-warehouse/common-types",
+  "private": true,
+  "main": "./src/robot.ts",
+  "types": "./index.ts"
+}
