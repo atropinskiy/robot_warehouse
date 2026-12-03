@@ -1,50 +1,57 @@
+import { RobotDirection, RobotModel } from "@robot-warehouse/common-types";
+import {
+  fromWarehouseIdDto,
+  fromWarehouseSizeDto,
+  WarehouseRole,
+  WarehouseStatus,
+} from "@robot-warehouse/common-types/warehouse";
 import type { Warehouse } from "./types";
 
 // TODO: заменить на данные из API складов (F5.5).
 export const mockWarehouses: Warehouse[] = [
   {
-    id: "central",
+    id: fromWarehouseIdDto("central"),
     name: "Центральный склад",
-    status: "running",
-    role: "owner",
+    status: WarehouseStatus.running,
+    role: WarehouseRole.owner,
     robotCount: 4,
     queueSize: 9,
-    size: { width: 20, height: 20 },
+    size: fromWarehouseSizeDto({ width: 20, height: 20 }),
     previewSeed: 3,
     previewRobots: [
-      { model: "mule", direction: "right" },
-      { model: "lifter", direction: "down" },
-      { model: "picker", direction: "left" },
-      { model: "mule", direction: "up" },
+      { model: RobotModel.mule, direction: RobotDirection.right },
+      { model: RobotModel.lifter, direction: RobotDirection.down },
+      { model: RobotModel.picker, direction: RobotDirection.left },
+      { model: RobotModel.mule, direction: RobotDirection.up },
     ],
   },
   {
-    id: "north",
+    id: fromWarehouseIdDto("north"),
     name: "Склад «Север»",
-    status: "paused",
-    role: "owner",
+    status: WarehouseStatus.paused,
+    role: WarehouseRole.owner,
     robotCount: 3,
     queueSize: 5,
-    size: { width: 20, height: 20 },
+    size: fromWarehouseSizeDto({ width: 20, height: 20 }),
     previewSeed: 11,
     previewRobots: [
-      { model: "picker", direction: "down" },
-      { model: "mule", direction: "left" },
-      { model: "lifter", direction: "up" },
+      { model: RobotModel.picker, direction: RobotDirection.down },
+      { model: RobotModel.mule, direction: RobotDirection.left },
+      { model: RobotModel.lifter, direction: RobotDirection.up },
     ],
   },
   {
-    id: "sorting-hub",
+    id: fromWarehouseIdDto("sorting-hub"),
     name: "Сортировочный хаб",
-    status: "stopped",
-    role: "observer",
+    status: WarehouseStatus.stopped,
+    role: WarehouseRole.observer,
     robotCount: 2,
     queueSize: 0,
-    size: { width: 20, height: 20 },
+    size: fromWarehouseSizeDto({ width: 20, height: 20 }),
     previewSeed: 27,
     previewRobots: [
-      { model: "lifter", direction: "right" },
-      { model: "mule", direction: "down" },
+      { model: RobotModel.lifter, direction: RobotDirection.right },
+      { model: RobotModel.mule, direction: RobotDirection.down },
     ],
   },
 ];

@@ -58,7 +58,22 @@ services:
         - path: ./backend/package.json
           action: rebuild
           initial_sync: true
-        - path: ./backend/pnpm-lock.yaml
+        - path: ./frontend/package.json
+          action: rebuild
+          initial_sync: true
+        - path: ./package.json
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-lock.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-workspace.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/common-types
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/typeUtils
           action: rebuild
           initial_sync: true
         - path: ./backend/Dockerfile
@@ -124,10 +139,22 @@ services:
         - path: ./frontend/package.json
           action: rebuild
           initial_sync: true
-        - path: ./frontend/pnpm-lock.yaml
+        - path: ./backend/package.json
           action: rebuild
           initial_sync: true
-        - path: ./frontend/pnpm-workspace.yaml
+        - path: ./package.json
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-lock.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-workspace.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/common-types
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/typeUtils
           action: rebuild
           initial_sync: true
         - path: ./frontend/Dockerfile

@@ -15,7 +15,8 @@ import {
   ApiResponse,
   ApiCookieAuth,
 } from '@nestjs/swagger';
-import type { Request, Response } from 'express';
+import type { Response } from 'express';
+import { readAuthCookie, type AuthRequest } from './auth-request';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -120,8 +121,13 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Выход: очистка кук и отзыв refresh-токена' })
   @ApiResponse({ status: 200, description: 'Выход выполнен успешно' })
-  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    await this.authService.revokeByRefreshToken(req.cookies?.refresh_token);
+  async logout(
+    @Req() req: AuthRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    await this.authService.revokeByRefreshToken(
+      readAuthCookie(req, 'refresh_token'),
+    );
 
     res.clearCookie('access_token');
     res.clearCookie('refresh_token', { path: REFRESH_COOKIE_PATH });
