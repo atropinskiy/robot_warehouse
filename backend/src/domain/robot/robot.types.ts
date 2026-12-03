@@ -1,22 +1,16 @@
-declare const brand: unique symbol;
+import type {
+  GridPosition as Position,
+  RobotBase as RobotInput,
+  RobotId,
+} from '@robot-warehouse/common-types';
 
-type Brand<Value, Name extends string> = Value & {
-  readonly [brand]: Name;
-};
-
-export type RobotId = Brand<string, 'RobotId'>;
-export type CoordinateX = Brand<number, 'CoordinateX'>;
-export type CoordinateY = Brand<number, 'CoordinateY'>;
-
-export type Position = {
-  x: CoordinateX;
-  y: CoordinateY;
-};
-
-export type RobotInput = {
-  id: RobotId;
-  position: Position;
-};
+export type {
+  CoordinateX,
+  CoordinateY,
+  GridPosition as Position,
+  RobotBase as RobotInput,
+  RobotId,
+} from '@robot-warehouse/common-types';
 
 export type RobotContext = RobotInput & {
   route: Position[];
