@@ -9,7 +9,6 @@ export {
   CardHeader,
   CardTitle,
 } from "./card";
-export { FeedbackPanel, RequestError } from "./feedback-panel";
 export { Heading } from "./heading";
 export { Input } from "./input";
 export { Label } from "./label";

@@ -1,7 +1,33 @@
-import type { FailureReason, Task } from "@/entities/task";
-import { DEMO_FROM, DEMO_TO } from "../model/constants";
-import type { RobotState, TimeInterval, WarehouseOption } from "../model/types";
-import { datesBetween, dayStart } from "../lib/dates";
+import {
+  DEMO_FROM,
+  DEMO_TO,
+  datesBetween,
+  dayStart,
+  type FailureReason,
+  type TaskStatus,
+} from "../model/filters";
+
+export interface TimeInterval {
+  start: number;
+  end: number;
+}
+
+export type RobotState = "busy" | "waiting" | "idle" | "broken";
+
+export interface Task {
+  id: string;
+  warehouseId: string;
+  origin: string;
+  destination: string;
+  robotId: string | null;
+  robotName: string | null;
+  author: string;
+  status: TaskStatus;
+  reason: FailureReason | null;
+  createdAt: number;
+  assignedAt: number | null;
+  finishedAt: number | null;
+}
 
 interface RobotRecord {
   id: string;
@@ -18,14 +44,14 @@ interface SimulationPause extends TimeInterval {
 }
 
 export interface MockDataset {
-  warehouses: WarehouseOption[];
+  warehouses: typeof demoWarehouses;
   robots: RobotRecord[];
   tasks: Task[];
   states: StateInterval[];
   pauses: SimulationPause[];
 }
 
-export const demoWarehouses: WarehouseOption[] = [
+export const demoWarehouses = [
   { id: "central", name: "Центральный склад" },
   { id: "north", name: "Склад «Север»" },
   { id: "empty", name: "Новый склад" },
@@ -64,7 +90,7 @@ function advance(start: number, duration: number, pause: TimeInterval) {
   return result;
 }
 
-export function createMockDataset(): MockDataset {
+function createMockDataset(): MockDataset {
   const data: MockDataset = {
     warehouses: demoWarehouses,
     robots: [],
@@ -197,7 +223,7 @@ export function createMockDataset(): MockDataset {
 let cachedDataset: MockDataset | undefined;
 // Возвращает воспроизводимый набор заданий, роботов и складов.
 export function getMockDataset() {
-  // Создаём набор один раз: повторный запрос меняет выборку, а не сами данные.
+  // Данные стабильны при смене фильтров.
   cachedDataset ??= createMockDataset();
   return cachedDataset;
 }

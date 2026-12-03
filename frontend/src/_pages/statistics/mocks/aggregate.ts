@@ -1,24 +1,54 @@
-import type { FailureReason, Task } from "@/entities/task";
 import {
-  HISTORY_PAGE_SIZE,
-  type HistoryFilters,
-  type HistoryResult,
-  type HistoryTask,
-} from "@/widgets/task-history";
-import { DEMO_FROM } from "../model/constants";
-import type {
-  RobotActivity,
-  StatisticsFilters,
-  StatisticsReport,
-} from "../model/types";
-import {
-  activeDuration,
+  DEMO_FROM,
   dayStart,
   dateKey,
   datesBetween,
   periodBounds,
-} from "../lib/dates";
-import type { MockDataset } from "./dataset";
+  type FailureReason,
+  type HistoryFilters,
+  type StatisticsFilters,
+} from "../model/filters";
+import type { MockDataset, RobotState, Task, TimeInterval } from "./dataset";
+
+const HISTORY_PAGE_SIZE = 6;
+
+export interface HistoryTask extends Task {
+  executionMs: number | null;
+  queueMs: number | null;
+}
+
+export interface DailyActivity {
+  date: string;
+  created: number;
+  completed: number;
+}
+
+interface RobotActivity {
+  id: string;
+  name: string;
+  completed: number;
+  durations: Record<RobotState, number>;
+  utilization: number | null;
+}
+
+// Считаем длительность по рабочему времени, исключая паузы.
+function activeDuration(interval: TimeInterval, pauses: TimeInterval[]) {
+  const overlap = pauses
+    .map(({ start, end }) => ({
+      start: Math.max(interval.start, start),
+      end: Math.min(interval.end, end),
+    }))
+    .filter(({ start, end }) => end > start)
+    .sort((a, b) => a.start - b.start);
+
+  let paused = 0;
+  let previousEnd = interval.start;
+  for (const { start, end } of overlap) {
+    paused += Math.max(0, end - Math.max(previousEnd, start));
+    previousEnd = Math.max(previousEnd, end);
+  }
+  return Math.max(0, interval.end - interval.start - paused);
+}
 
 const average = (values: number[]) =>
   values.length
@@ -26,7 +56,7 @@ const average = (values: number[]) =>
     : null;
 
 // Рассчитывает время в очереди и в работе без пауз симуляции.
-export function taskDurations(task: Task, data: MockDataset): HistoryTask {
+function taskDurations(task: Task, data: MockDataset): HistoryTask {
   const pauses = data.pauses.filter(
     (pause) => pause.warehouseId === task.warehouseId,
   );
@@ -50,10 +80,7 @@ export function taskDurations(task: Task, data: MockDataset): HistoryTask {
 }
 
 // Рассчитывает показатели отчёта по складу и периоду.
-export function aggregateReport(
-  data: MockDataset,
-  filters: StatisticsFilters,
-): StatisticsReport {
+export function aggregateReport(data: MockDataset, filters: StatisticsFilters) {
   const bounds = periodBounds(filters);
   const inPeriod = (time: number | null) =>
     time !== null && time >= bounds.start && time < bounds.end;
@@ -79,7 +106,7 @@ export function aggregateReport(
       task.finishedAt < bounds.start,
   ).length;
 
-  const daily = new Map(
+  const daily = new Map<string, DailyActivity>(
     datesBetween(filters.from, filters.to).map((date) => [
       date,
       { date, created: 0, completed: 0 },
@@ -150,7 +177,6 @@ export function aggregateReport(
   return {
     completed: completed.length,
     created: created.length,
-    previousCompleted,
     completionChange:
       previousCompleted && previousStart >= dayStart(DEMO_FROM)
         ? ((completed.length - previousCompleted) / previousCompleted) * 100
@@ -181,19 +207,22 @@ export function aggregateReport(
   };
 }
 
-function filterHistory(
+export type StatisticsReport = ReturnType<typeof aggregateReport>;
+
+// Возвращает одну страницу истории с учётом фильтров.
+export function selectHistory(
   data: MockDataset,
   filters: StatisticsFilters,
-  history?: HistoryFilters,
-): Task[] {
+  history: HistoryFilters,
+) {
   const { start, end } = periodBounds(filters);
-  const search = history?.search
+  const search = history.search
     .trim()
     .toLocaleLowerCase("ru")
     .replace(/^#/, "");
   const activityAt = (task: Task) =>
     task.finishedAt ?? task.assignedAt ?? task.createdAt;
-  return data.tasks
+  const tasks = data.tasks
     .filter((task) => {
       const activity = activityAt(task);
       return (
@@ -201,10 +230,8 @@ function filterHistory(
           task.warehouseId === filters.warehouseId) &&
         activity >= start &&
         activity < end &&
-        (!history ||
-          history.status === "all" ||
-          task.status === history.status) &&
-        (!history?.reason || task.reason === history.reason) &&
+        (history.status === "all" || task.status === history.status) &&
+        (!history.reason || task.reason === history.reason) &&
         (!search ||
           [
             task.id,
@@ -219,31 +246,17 @@ function filterHistory(
       );
     })
     .sort((a, b) => activityAt(b) - activityAt(a) || b.id.localeCompare(a.id));
-}
-
-// Возвращает одну страницу истории с учётом фильтров.
-export function selectHistory(
-  data: MockDataset,
-  filters: StatisticsFilters,
-  history: HistoryFilters,
-): HistoryResult {
-  const tasks = filterHistory(data, filters, history);
   const pageCount = Math.max(1, Math.ceil(tasks.length / HISTORY_PAGE_SIZE));
   const page = Math.min(Math.max(1, history.page), pageCount);
   return {
     total: tasks.length,
     page,
     pageCount,
+    pageSize: HISTORY_PAGE_SIZE,
     tasks: tasks
       .slice((page - 1) * HISTORY_PAGE_SIZE, page * HISTORY_PAGE_SIZE)
       .map((task) => taskDurations(task, data)),
   };
 }
 
-// Возвращает всю историю за период для экспорта.
-export function selectHistoryForExport(
-  data: MockDataset,
-  filters: StatisticsFilters,
-): HistoryTask[] {
-  return filterHistory(data, filters).map((task) => taskDurations(task, data));
-}
+export type HistoryResult = ReturnType<typeof selectHistory>;

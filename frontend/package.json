@@ -15,7 +15,6 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "lint:fsd": "steiger ./src",
     "lint:all": "concurrently --names eslint,fsd --prefix \"[{index}:{name}]:\" --success all \"pnpm lint\" \"pnpm lint:fsd\"",
     "test": "vitest run",
@@ -36,7 +35,6 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-hook-form": "^7.91.0",
-    "write-excel-file": "4.1.1",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },

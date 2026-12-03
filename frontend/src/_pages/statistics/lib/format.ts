@@ -1,4 +1,4 @@
-// Форматирует числа, даты по Москве и длительности для интерфейса.
+// Форматирует значения отчёта, включая местное время склада по Москве.
 const integerFormatter = new Intl.NumberFormat("ru-RU");
 const percentFormatter = new Intl.NumberFormat("ru-RU", {
   maximumFractionDigits: 1,

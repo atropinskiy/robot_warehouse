@@ -1,21 +1,87 @@
-import {
-  failureLabels,
-  taskStatusLabels,
-  type FailureReason,
-  type TaskStatus,
-} from "@/entities/task";
-import type { HistoryFilters } from "@/widgets/task-history";
-import { addDays, dayStart, DAY_MS, isValidDate } from "../lib/dates";
-import { DEFAULT_FROM, DEMO_TO } from "./constants";
-import type { StatisticsFilters } from "./types";
+export const DEMO_FROM = "2026-09-01";
+export const DEMO_TO = "2026-11-25";
+const DEFAULT_FROM = "2026-11-19";
+const DAY_MS = 86_400_000;
+
+export const taskStatusLabels = {
+  queued: "В очереди",
+  in_progress: "В работе",
+  done: "Выполнено",
+  failed: "Ошибка",
+};
+
+export const failureLabels = {
+  no_path: "Маршрут не найден",
+  deadlock: "Взаимная блокировка",
+  robot_broken: "Робот неисправен",
+};
+
+export type TaskStatus = keyof typeof taskStatusLabels;
+export type FailureReason = keyof typeof failureLabels;
+
+export interface StatisticsFilters {
+  warehouseId: string;
+  from: string;
+  to: string;
+}
+
+export interface HistoryFilters {
+  search: string;
+  status: TaskStatus | "all";
+  reason: FailureReason | null;
+  page: number;
+}
+
+export const defaultHistory: HistoryFilters = {
+  search: "",
+  status: "all",
+  reason: null,
+  page: 1,
+};
 
 export interface StatisticsUrlState {
   filters: StatisticsFilters;
   history: HistoryFilters;
 }
 
+// Задаёт границу суток по Москве независимо от часового пояса устройства.
+export function dayStart(date: string): number {
+  return Date.parse(`${date}T00:00:00+03:00`);
+}
+
+export function addDays(date: string, days: number): string {
+  return new Date(dayStart(date) + 3 * 3_600_000 + days * DAY_MS)
+    .toISOString()
+    .slice(0, 10);
+}
+
+export function dateKey(timestamp: number): string {
+  return new Date(timestamp + 3 * 3_600_000).toISOString().slice(0, 10);
+}
+
+export function periodBounds({ from, to }: StatisticsFilters) {
+  return { start: dayStart(from), end: dayStart(addDays(to, 1)) };
+}
+
+export function datesBetween(from: string, to: string): string[] {
+  const dates: string[] = [];
+  for (let date = from; date <= to; date = addDays(date, 1)) dates.push(date);
+  return dates;
+}
+
+function isValidDate(value: string | null): value is string {
+  return Boolean(
+    value &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(dayStart(value)) &&
+    dateKey(dayStart(value)) === value,
+  );
+}
+
 // Проверяет параметры ссылки и подставляет значения по умолчанию.
-export function parseFilters(params: URLSearchParams): StatisticsUrlState {
+export function parseFilters(
+  params: Pick<URLSearchParams, "get">,
+): StatisticsUrlState {
   const rawTo = params.get("to");
   const rawFrom = params.get("from");
   const to = isValidDate(rawTo) ? rawTo : DEMO_TO;

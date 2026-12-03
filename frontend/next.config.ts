@@ -19,8 +19,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   turbopack: {
     rules: {
-      // Tailwind обрабатывает точку входа; CSS Modules оставляем штатному загрузчику Next.js.
-      "globals.css": {
+      "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
