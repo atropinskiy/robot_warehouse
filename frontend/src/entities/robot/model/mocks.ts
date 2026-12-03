@@ -1,5 +1,5 @@
 import {
-  fromRobotIdDto,
+  makeRobotId,
   makePosition,
   RobotDirection,
   RobotModel,
@@ -10,7 +10,7 @@ import type { Robot } from "./types";
 // TODO: заменить на live-состояние симуляции (sim-store, F3.3).
 export const mockRobots: Robot[] = [
   {
-    id: fromRobotIdDto("mule-01"),
+    id: makeRobotId("mule-01"),
     name: "Мул-01",
     model: RobotModel.mule,
     direction: RobotDirection.right,
@@ -19,7 +19,7 @@ export const mockRobots: Robot[] = [
     note: "Приёмка → Упаковка",
   },
   {
-    id: fromRobotIdDto("lifter-02"),
+    id: makeRobotId("lifter-02"),
     name: "Штабелёр-02",
     model: RobotModel.lifter,
     direction: RobotDirection.down,
@@ -28,7 +28,7 @@ export const mockRobots: Robot[] = [
     note: "Путь занят, ждёт",
   },
   {
-    id: fromRobotIdDto("picker-03"),
+    id: makeRobotId("picker-03"),
     name: "Сборщик-03",
     model: RobotModel.picker,
     direction: RobotDirection.left,
@@ -37,7 +37,7 @@ export const mockRobots: Robot[] = [
     note: "Без задания",
   },
   {
-    id: fromRobotIdDto("mule-04"),
+    id: makeRobotId("mule-04"),
     name: "Мул-04",
     model: RobotModel.mule,
     direction: RobotDirection.up,

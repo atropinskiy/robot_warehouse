@@ -10,6 +10,10 @@ export type RobotId = Brand<string, 'RobotId'>
 export type CoordinateX = Brand<number, 'CoordinateX'>
 export type CoordinateY = Brand<number, 'CoordinateY'>
 
+export function makeRobotId(value: string): RobotId {
+  return makeBrand<string, 'RobotId'>(value)
+}
+
 export function isRobotId(value: unknown): value is RobotId {
   return typeof value === 'string' && value.trim().length > 0
 }
@@ -17,7 +21,7 @@ export function isRobotId(value: unknown): value is RobotId {
 export type RobotIdDto = string
 
 export function fromRobotIdDto(value: RobotIdDto): RobotId {
-  return makeBrand<RobotIdDto, 'RobotId'>(value)
+  return makeRobotId(value)
 }
 
 export function toRobotIdDto(value: RobotId): RobotIdDto {

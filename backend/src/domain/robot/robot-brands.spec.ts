@@ -4,6 +4,7 @@ import {
   isGridPosition,
   isRobotId,
   makeBrand,
+  makeRobotId,
   toGridPositionDto,
   toRobotIdDto,
 } from '@robot-warehouse/common-types';
@@ -25,6 +26,7 @@ describe('shared robot brands', () => {
     const position = { x: 0, y: 2 };
 
     expect(toRobotIdDto(fromRobotIdDto(id))).toBe(id);
+    expect(toRobotIdDto(makeRobotId(id))).toBe(id);
     expect(toGridPositionDto(fromGridPositionDto(position))).toEqual(position);
   });
 

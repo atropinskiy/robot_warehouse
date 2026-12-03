@@ -8,6 +8,7 @@ export {
   isRobotId,
   makeBrand,
   makePosition,
+  makeRobotId,
   toGridPositionDto,
   toRobotIdDto,
 } from './src/robot'
