@@ -1,2 +1,5 @@
+# Во всём репозитории LF (так пишет prettier). Иначе на Windows с core.autocrlf=true
+# lint-staged --hide-unstaged падает на пустом патче после prettier --write.
 * text=auto eol=lf
+
 /.husky/* text eol=lf
