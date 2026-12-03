@@ -1,6 +1,7 @@
 {
   "name": "@robot-warehouse/type-utils",
   "private": true,
+  "type": "module",
   "main": "./index.ts",
   "types": "./index.ts"
 }
