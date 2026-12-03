@@ -213,7 +213,7 @@ export function ServerHealthView({
         subtitle={memorySubtitle}
       />
 
-      <Card className="gap-0 rounded-[14px] px-4.5 py-4">
+      <Card className="gap-0 mb-1 rounded-[14px] px-4.5 py-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-muted-foreground">
             <Users className="size-4" aria-hidden />
