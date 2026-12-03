@@ -1,12 +1,14 @@
+import { RobotState } from "@robot-warehouse/common-types";
 import { Badge } from "@/shared/ui";
 import { robotStatusLabel } from "../model/labels";
 import type { RobotStatus } from "../model/types";
 
 const statusVariant = {
-  free: "success",
-  busy: "info",
-  waiting: "warning",
-  broken: "destructive",
+  [RobotState.idle]: "success",
+  [RobotState.atWaypoint]: "info",
+  [RobotState.moving]: "info",
+  [RobotState.paused]: "warning",
+  [RobotState.stopped]: "destructive",
 } as const satisfies Record<RobotStatus, string>;
 
 export function RobotStatusBadge({ status }: { status: RobotStatus }) {

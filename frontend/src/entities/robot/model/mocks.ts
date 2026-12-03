@@ -1,3 +1,4 @@
+import { RobotState } from "@robot-warehouse/common-types";
 import type { Robot } from "./types";
 
 // TODO: заменить на live-состояние симуляции (sim-store, F3.3).
@@ -8,7 +9,7 @@ export const mockRobots: Robot[] = [
     model: "mule",
     direction: "right",
     position: { x: 4, y: 7 },
-    status: "busy",
+    status: RobotState.moving,
     note: "Приёмка → Упаковка",
   },
   {
@@ -17,7 +18,7 @@ export const mockRobots: Robot[] = [
     model: "lifter",
     direction: "down",
     position: { x: 12, y: 3 },
-    status: "waiting",
+    status: RobotState.atWaypoint,
     note: "Путь занят, ждёт",
   },
   {
@@ -26,7 +27,7 @@ export const mockRobots: Robot[] = [
     model: "picker",
     direction: "left",
     position: { x: 9, y: 15 },
-    status: "free",
+    status: RobotState.idle,
     note: "Без задания",
   },
   {
@@ -35,7 +36,7 @@ export const mockRobots: Robot[] = [
     model: "mule",
     direction: "up",
     position: { x: 17, y: 11 },
-    status: "broken",
+    status: RobotState.stopped,
     note: "Остановлен вручную",
   },
 ];

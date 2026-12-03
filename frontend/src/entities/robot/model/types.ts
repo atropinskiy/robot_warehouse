@@ -1,7 +1,7 @@
+import type { RobotSelfState } from "@robot-warehouse/common-types";
 import type { RobotDirection, RobotModel } from "@/shared/config";
 
-/** Состояния робота из ТЗ. */
-export type RobotStatus = "free" | "busy" | "waiting" | "broken";
+export type RobotStatus = RobotSelfState["state"];
 
 export type Robot = {
   id: string;
