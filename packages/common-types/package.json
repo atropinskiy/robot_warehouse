@@ -2,5 +2,8 @@
   "name": "@robot-warehouse/common-types",
   "private": true,
   "main": "./src/robot.ts",
-  "types": "./index.ts"
+  "types": "./index.ts",
+  "dependencies": {
+    "@robot-warehouse/type-utils": "workspace:*"
+  }
 }

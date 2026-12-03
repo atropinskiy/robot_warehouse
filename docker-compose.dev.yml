@@ -73,6 +73,9 @@ services:
         - path: ./packages/common-types
           action: rebuild
           initial_sync: true
+        - path: ./packages/typeUtils
+          action: rebuild
+          initial_sync: true
         - path: ./backend/Dockerfile
           action: rebuild
           initial_sync: true
@@ -149,6 +152,9 @@ services:
           action: rebuild
           initial_sync: true
         - path: ./packages/common-types
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/typeUtils
           action: rebuild
           initial_sync: true
         - path: ./frontend/Dockerfile

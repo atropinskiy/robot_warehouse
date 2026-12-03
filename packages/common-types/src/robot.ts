@@ -1,14 +1,6 @@
-declare const brand: unique symbol
+import { makeBrand, type Brand } from '@robot-warehouse/type-utils'
 
-export type Brand<Value, Name extends string> = Value & {
-  readonly [brand]: Name
-}
-
-export function makeBrand<Value, Name extends string>(
-  value: Value,
-): Brand<Value, Name> {
-  return value as Brand<Value, Name>
-}
+export { makeBrand, type Brand } from '@robot-warehouse/type-utils'
 
 function isNonNegativeSafeInteger(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
