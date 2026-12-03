@@ -235,4 +235,3 @@ export function ServerHealthView({
     </div>
   );
 }
-1;
