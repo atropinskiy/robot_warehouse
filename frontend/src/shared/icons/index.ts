@@ -4,6 +4,7 @@ export {
   Grid3x3 as MapEditorIcon,
   ListTodo as TasksIcon,
   Clock as HistoryIcon,
+  ChartColumnIncreasing as StatisticsIcon,
   Users as MembersIcon,
   MessageSquare as AssistantIcon,
   Settings as SettingsIcon,
