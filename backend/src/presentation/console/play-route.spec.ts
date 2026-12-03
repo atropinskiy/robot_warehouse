@@ -1,12 +1,22 @@
-import { RobotState } from '@robot-warehouse/common-types';
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+  RobotState,
+} from '@robot-warehouse/common-types';
 import { createActor } from 'xstate';
 import { makePosition } from '../../domain/robot/position';
 import { robotMachine } from '../../domain/robot/robot.machine';
-import type { RobotId } from '../../domain/robot/robot.types';
 import { playRoute } from './play-route';
 
 describe('playRoute', () => {
-  const input = { id: 'robot-1' as RobotId, position: makePosition(1, 1) };
+  const input = {
+    id: makeRobotId('robot-1'),
+    name: 'Robot 1',
+    model: RobotModel.mule,
+    facingDirection: RobotDirection.right,
+    position: makePosition(1, 1),
+  };
   const route = [
     makePosition(2, 1),
     makePosition(2, 2),
@@ -88,7 +98,11 @@ describe('playRoute', () => {
           `timing=${JSON.stringify({ cellDurationMs: 750, nextDelayMs })}`,
       ),
     );
-    expect(actor.getSnapshot().context).toEqual({ ...input, route: [] });
+    expect(actor.getSnapshot().context).toEqual({
+      ...input,
+      facingDirection: RobotDirection.up,
+      route: [],
+    });
     expect(actor.getSnapshot().status).toBe('stopped');
   });
 

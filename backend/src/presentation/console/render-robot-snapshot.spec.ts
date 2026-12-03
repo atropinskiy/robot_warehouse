@@ -1,13 +1,20 @@
 import { makePosition } from '../../domain/robot/position';
-import type { RobotId } from '../../domain/robot/robot.types';
-import { RobotState } from '@robot-warehouse/common-types';
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+  RobotState,
+} from '@robot-warehouse/common-types';
 import { renderRobotSnapshot } from './render-robot-snapshot';
 import type { RobotSnapshot } from './render-robot-snapshot';
 
 const createSnapshot = (): RobotSnapshot => ({
   value: RobotState.idle,
   context: {
-    id: 'robot-1' as RobotId,
+    id: makeRobotId('robot-1'),
+    name: 'Robot 1',
+    model: RobotModel.mule,
+    facingDirection: RobotDirection.right,
     position: makePosition(1, 1),
     route: [],
   },

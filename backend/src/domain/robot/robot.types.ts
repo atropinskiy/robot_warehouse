@@ -1,16 +1,23 @@
 import type {
   GridPosition as Position,
-  RobotBase as RobotInput,
+  RobotBase,
+  RobotDirection,
   RobotId,
+  RobotModel,
 } from '@robot-warehouse/common-types';
 
 export type {
   CoordinateX,
   CoordinateY,
   GridPosition as Position,
-  RobotBase as RobotInput,
   RobotId,
 } from '@robot-warehouse/common-types';
+
+export type RobotInput = RobotBase & {
+  name: string;
+  model: RobotModel;
+  facingDirection: RobotDirection;
+};
 
 export type RobotContext = RobotInput & {
   route: Position[];

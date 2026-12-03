@@ -1,13 +1,21 @@
-import { RobotState } from '@robot-warehouse/common-types';
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+  RobotState,
+} from '@robot-warehouse/common-types';
 import { createActor } from 'xstate';
 import type { ActorRefFrom } from 'xstate';
 import { makePosition } from './position';
 import { robotMachine } from './robot.machine';
-import type { Position, RobotId, RobotInput } from './robot.types';
+import type { Position, RobotInput } from './robot.types';
 
 describe('robotMachine', () => {
   const input: RobotInput = {
-    id: 'robot-1' as RobotId,
+    id: makeRobotId('robot-1'),
+    name: 'Robot 1',
+    model: RobotModel.mule,
+    facingDirection: RobotDirection.right,
     position: makePosition(1, 1),
   };
   const route = [
@@ -36,7 +44,7 @@ describe('robotMachine', () => {
 
     actor.send({
       type: 'robot.route.assign',
-      robotId: 'robot-2' as RobotId,
+      robotId: makeRobotId('robot-2'),
       route,
     });
     expect(actor.getSnapshot().value).toBe(RobotState.idle);
@@ -46,6 +54,12 @@ describe('robotMachine', () => {
     expect(actor.getSnapshot().value).toBe(RobotState.atWaypoint);
     expect(actor.getSnapshot().context).toEqual({ ...input, route });
 
+    const expectedDirections = [
+      RobotDirection.right,
+      RobotDirection.down,
+      RobotDirection.left,
+      RobotDirection.up,
+    ];
     const reachedPositions: Position[] = [];
     let previousPosition = input.position;
 
@@ -53,6 +67,9 @@ describe('robotMachine', () => {
       actor.send({ type: 'robot.move.start' });
       expect(actor.getSnapshot().value).toBe(RobotState.moving);
       expect(actor.getSnapshot().context.position).toEqual(previousPosition);
+      expect(actor.getSnapshot().context.facingDirection).toBe(
+        expectedDirections[index],
+      );
       expect(actor.getSnapshot().context.route).toEqual(route.slice(index));
 
       actor.send({ type: 'robot.waypoint.reached' });
@@ -78,7 +95,11 @@ describe('robotMachine', () => {
     actor.send({ type: 'robot.move.start' });
     actor.send({ type: 'robot.waypoint.reached' });
     expect(actor.getSnapshot().value).toBe(RobotState.idle);
-    expect(actor.getSnapshot().context).toEqual({ ...input, route: [] });
+    expect(actor.getSnapshot().context).toEqual({
+      ...input,
+      facingDirection: RobotDirection.up,
+      route: [],
+    });
   });
 
   it('preserves the route during pause and resumes from the same position', () => {
@@ -99,7 +120,7 @@ describe('robotMachine', () => {
     actor.send({ type: 'robot.waypoint.reached' });
     expect(actor.getSnapshot().value).toBe(RobotState.atWaypoint);
     expect(actor.getSnapshot().context).toEqual({
-      id: input.id,
+      ...input,
       position: makePosition(2, 1),
       route: [makePosition(2, 2), makePosition(1, 2), makePosition(1, 1)],
     });
@@ -112,7 +133,7 @@ describe('robotMachine', () => {
     actor.send({ type: 'robot.stop', robotId: input.id });
 
     const stoppedContext = {
-      id: input.id,
+      ...input,
       position: makePosition(2, 1),
       route: [],
     };

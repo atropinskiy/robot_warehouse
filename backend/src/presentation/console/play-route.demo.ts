@@ -1,5 +1,9 @@
 import { setTimeout } from 'node:timers/promises';
-import { fromRobotIdDto } from '@robot-warehouse/common-types';
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+} from '@robot-warehouse/common-types';
 import { createActor } from 'xstate';
 import { makePosition } from '../../domain/robot/position';
 import { robotMachine } from '../../domain/robot/robot.machine';
@@ -17,7 +21,10 @@ const actor = createActor(
   robotMachine.provide({ guards: { 'route.isValid': () => true } }),
   {
     input: {
-      id: fromRobotIdDto('robot-1'),
+      id: makeRobotId('robot-1'),
+      name: 'Robot 1',
+      model: RobotModel.mule,
+      facingDirection: RobotDirection.right,
       position: makePosition(1, 1),
     },
   },

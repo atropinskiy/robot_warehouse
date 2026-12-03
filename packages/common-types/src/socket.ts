@@ -15,8 +15,8 @@ export const SimulationSocketEvent = {
 export type RobotTickDto = {
   id: RobotIdDto
   state: RobotSelfState['state']
-  position: GridPositionDto
-  direction: RobotDirection
+  lastReachedCell: GridPositionDto
+  facingDirection: RobotDirection
 }
 
 export type RobotSnapshotDto = RobotTickDto & {
@@ -26,12 +26,14 @@ export type RobotSnapshotDto = RobotTickDto & {
 
 type SimulationCursorDto = {
   warehouseId: WarehouseIdDto
-  runId: string
-  seq: number
+  simulationRunId: string
+  /** Увеличивается на один за каждый тик в пределах запуска. */
+  tickNumber: number
 }
 
 export type SimulationTickEvent = SimulationCursorDto & {
-  robots: RobotTickDto[]
+  /** Состояния изменившихся роботов. На тике без изменений массив пуст. */
+  changedRobots: RobotTickDto[]
 }
 
 export type SimulationSnapshotEvent = SimulationCursorDto & {

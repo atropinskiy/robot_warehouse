@@ -1,6 +1,11 @@
 import { RobotState } from '@robot-warehouse/common-types';
 import { and, assertEvent, assign, setup } from 'xstate';
-import { assignRoute, clearRoute, reachWaypoint } from './robot.actions';
+import {
+  assignRoute,
+  clearRoute,
+  faceNextWaypoint,
+  reachWaypoint,
+} from './robot.actions';
 import {
   hasWaypoint,
   isOwnCommand,
@@ -28,6 +33,9 @@ export const robotMachine = setup({
       assertEvent(event, 'robot.route.assign');
       return assignRoute({ context, event });
     }),
+    faceNextWaypoint: assign({
+      facingDirection: ({ context }) => faceNextWaypoint(context),
+    }),
     reachWaypoint: assign(reachWaypoint),
     notifyMoveCompleted: () => undefined,
     clearRoute: assign(clearRoute),
@@ -35,11 +43,7 @@ export const robotMachine = setup({
 }).createMachine({
   id: 'robot',
   initial: RobotState.idle,
-  context: ({ input }) => ({
-    id: input.id,
-    position: input.position,
-    route: [],
-  }),
+  context: ({ input }) => ({ ...input, route: [] }),
   states: {
     [RobotState.idle]: {
       on: {
@@ -55,6 +59,7 @@ export const robotMachine = setup({
         'robot.move.start': {
           guard: 'route.hasWaypoint',
           target: RobotState.moving,
+          actions: 'faceNextWaypoint',
         },
         'robot.pause': {
           guard: 'command.own',
