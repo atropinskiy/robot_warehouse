@@ -1,3 +1,12 @@
+export { applyTool, GRID_SIZE } from "./model/layout";
+
+export type {
+  EditorTool,
+  MapObject,
+  PlaceError,
+  CellKind,
+} from "./model/layout";
+
 export type {
   Warehouse,
   WarehousePreviewRobot,
