@@ -14,10 +14,16 @@ services:
     restart: unless-stopped
 
   backend:
+    # для удобства можно хранить переменные в .env в корне проекта
+    # env_file:
+    #   - .env
     build:
       context: .
       dockerfile: backend/Dockerfile
     container_name: nestjs-backend-dev
+    pre_start:
+      - command: ["pnpm", "exec", "prisma", "generate"]
+      - command: ["pnpm", "exec", "prisma", "db", "push"] 
     ports:
       - "4000:3000" # Оставляем прямой доступ для тестов
     environment:
@@ -48,12 +54,24 @@ services:
         - path: ./backend/src
           action: sync
           target: /app/backend/src
+          initial_sync: true
         - path: ./backend/package.json
           action: rebuild
+          initial_sync: true
         - path: ./backend/pnpm-lock.yaml
           action: rebuild
+          initial_sync: true
         - path: ./backend/Dockerfile
           action: rebuild
+          initial_sync: true
+        - path: ./backend/prisma
+          action: sync+restart
+          target: /app/backend/prisma
+          initial_sync: true
+        - path: ./backend/generated
+          action: sync+restart
+          target: /app/backend/generated
+          initial_sync: true
 
   frontend:
     build:
@@ -90,23 +108,31 @@ services:
         - path: ./frontend/src
           action: sync
           target: /app/frontend/src
+          initial_sync: true
         - path: ./frontend/public
           action: sync
           target: /app/frontend/public
+          initial_sync: true
         - path: ./frontend/next.config.ts
           action: sync+restart
           target: /app/frontend/next.config.ts
+          initial_sync: true
         - path: ./frontend/tsconfig.json
           action: sync+restart
           target: /app/frontend/tsconfig.json
+          initial_sync: true
         - path: ./frontend/package.json
           action: rebuild
+          initial_sync: true
         - path: ./frontend/pnpm-lock.yaml
           action: rebuild
+          initial_sync: true
         - path: ./frontend/pnpm-workspace.yaml
           action: rebuild
+          initial_sync: true
         - path: ./frontend/Dockerfile
           action: rebuild
+          initial_sync: true
   db:
     image: postgres:18-alpine
     container_name: postgres-dev

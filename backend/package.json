@@ -13,6 +13,7 @@
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
+    "postinstall": "node -e \"if (process.env.HUSKY !== '0') import('../.husky/bootstrap.mjs')\"",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",

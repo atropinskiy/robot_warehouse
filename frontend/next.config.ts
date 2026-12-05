@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   // проверки сессии на клиенте (auth-гейты в layout'ах).
   cacheComponents: false,
   partialPrefetching: false,
+  agentRules: false,
   turbopack: {
     rules: {
       "*.css": {

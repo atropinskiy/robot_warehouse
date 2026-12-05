@@ -14,6 +14,9 @@ https://docs.docker.com/get-started/get-docker/
 
 **backend**: `pnpm start:dev`
 
+Из корня репозитория доступны команды `pnpm docker:dev` для запуска с Watch,
+`pnpm docker:up` для запуска в фоне и `pnpm docker:down` для остановки.
+
 ### Первый запуск в dev-режиме
 
 ```shell
