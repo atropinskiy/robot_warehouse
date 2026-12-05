@@ -153,11 +153,11 @@ export function ServerHealthView({
   isFetching = false,
   onRetry,
 }: ServerHealthViewProps) {
-  if (isLoading) {
+  if (isLoading && !metrics) {
     return <ServerHealthSkeleton />;
   }
 
-  if (isError || !metrics) {
+  if (!metrics) {
     return (
       <Card className="flex-row items-center justify-between gap-4 rounded-[14px] px-4.5 py-4">
         <div className="flex items-center gap-3">
@@ -199,40 +199,71 @@ export function ServerHealthView({
       : undefined;
 
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-      <ResourceMetricCard
-        label="Загрузка CPU"
-        percent={metrics.cpuUsagePercent}
-        icon={<Cpu className="size-4" aria-hidden />}
-      />
-
-      <ResourceMetricCard
-        label="Память (RAM)"
-        percent={metrics.memoryUsagePercent}
-        icon={<MemoryStick className="size-4" aria-hidden />}
-        subtitle={memorySubtitle}
-      />
-
-      <Card className="gap-0 mb-1 rounded-[14px] px-4.5 py-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Users className="size-4" aria-hidden />
-            <Text tone="muted" className="text-[13px] font-medium">
-              Активные пользователи
-            </Text>
+    <div className="flex flex-col gap-3">
+      {isError && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning/10 px-3.5 py-2 text-xs text-warning"
+        >
+          <div className="flex items-center gap-2">
+            <AlertCircle className="size-4 shrink-0" aria-hidden />
+            <span>
+              Не удалось обновить метрики — показаны последние известные данные.
+            </span>
           </div>
-          <Badge variant="info">Онлайн</Badge>
+          {onRetry && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              onClick={onRetry}
+              disabled={isFetching}
+              className="text-warning hover:bg-warning/15 hover:text-warning"
+            >
+              <RefreshCw
+                className={cn("size-3", isFetching && "animate-spin")}
+                aria-hidden
+              />
+              Повторить
+            </Button>
+          )}
         </div>
+      )}
 
-        <Text className="mt-2 font-mono text-2xl leading-[1.2] font-medium tabular-nums">
-          {metrics.activeUsers}
-        </Text>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <ResourceMetricCard
+          label="Загрузка CPU"
+          percent={metrics.cpuUsagePercent}
+          icon={<Cpu className="size-4" aria-hidden />}
+        />
 
-        <Text variant="caption" tone="muted" className="mt-2.5">
-          Обновлено в {formatUpdatedTime(metrics.updatedAt)}
-        </Text>
-      </Card>
+        <ResourceMetricCard
+          label="Память (RAM)"
+          percent={metrics.memoryUsagePercent}
+          icon={<MemoryStick className="size-4" aria-hidden />}
+          subtitle={memorySubtitle}
+        />
+
+        <Card className="gap-0 rounded-[14px] px-4.5 py-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Users className="size-4" aria-hidden />
+              <Text tone="muted" className="text-[13px] font-medium">
+                Активные пользователи
+              </Text>
+            </div>
+            <Badge variant="info">Онлайн</Badge>
+          </div>
+
+          <Text className="mt-2 font-mono text-2xl leading-[1.2] font-medium tabular-nums">
+            {metrics.activeUsers}
+          </Text>
+
+          <Text variant="caption" tone="muted" className="mt-2.5">
+            Обновлено в {formatUpdatedTime(metrics.updatedAt)}
+          </Text>
+        </Card>
+      </div>
     </div>
   );
 }
-1;
