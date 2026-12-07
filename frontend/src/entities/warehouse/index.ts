@@ -1,4 +1,4 @@
-export { applyTool, GRID_SIZE } from "./model/layout";
+export { applyTool, startChain, GRID_SIZE } from "./model/layout";
 
 export type {
   EditorTool,
