@@ -25,15 +25,17 @@ export function UserMenu() {
       <Text variant="caption" tone="muted" className="hidden sm:block">
         {user?.name}
       </Text>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        onClick={() => mutation.mutate()}
-        disabled={mutation.isPending}
-      >
-        {mutation.isPending ? "Выходим…" : "Выйти"}
-      </Button>
+      {process.env.NODE_ENV !== "development" && (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => mutation.mutate()}
+          disabled={mutation.isPending}
+        >
+          {mutation.isPending ? "Выходим…" : "Выйти"}
+        </Button>
+      )}
     </HStack>
   );
 }

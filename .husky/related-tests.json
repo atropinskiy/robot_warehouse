@@ -1,0 +1,4 @@
+{
+  "frontend/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts,css,json}": "pnpm --dir frontend exec vitest related --run --passWithNoTests",
+  "backend/**/*.{js,ts,json}": "pnpm --dir backend run test --findRelatedTests --runInBand --passWithNoTests"
+}

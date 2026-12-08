@@ -1,0 +1,2 @@
+pnpm exec lint-staged --config package.json &&
+  pnpm exec lint-staged --config .husky/related-tests.json --hide-unstaged

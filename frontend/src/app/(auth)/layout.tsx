@@ -17,6 +17,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     }
   }, [router, status]);
 
+  if (process.env.NODE_ENV === "development") return null;
+
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">{children}</div>
