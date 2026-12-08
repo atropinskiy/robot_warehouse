@@ -2,7 +2,7 @@ FROM node:26-alpine AS base
 RUN npm install --global pnpm@12.18.0
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY backend/package.json ./backend/
+# COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
 COPY packages/common-types/package.json ./packages/common-types/
 COPY packages/typeUtils/package.json ./packages/typeUtils/

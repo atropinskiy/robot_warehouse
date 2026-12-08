@@ -4,43 +4,43 @@ import type {
   RobotIdDto,
   RobotModel,
   RobotState,
-} from './robot'
-import type { WarehouseIdDto } from './warehouse'
+} from "./robot";
+import type { WarehouseIdDto } from "./warehouse";
 
 export const SimulationSocketEvent = {
-  tick: 'simulation.tick',
-  snapshot: 'simulation.snapshot',
-} as const
+  tick: "simulation.tick",
+  snapshot: "simulation.snapshot",
+} as const;
 
 export type RobotTickDto = {
-  id: RobotIdDto
-  state: RobotState
-  lastReachedCell: GridPositionDto
-  facingDirection: RobotDirection
-}
+  id: RobotIdDto;
+  state: RobotState;
+  lastReachedCell: GridPositionDto;
+  facingDirection: RobotDirection;
+};
 
 export type RobotSnapshotDto = RobotTickDto & {
-  name: string
-  model: RobotModel
-}
+  name: string;
+  model: RobotModel;
+};
 
 type SimulationCursorDto = {
-  warehouseId: WarehouseIdDto
-  simulationRunId: string
+  warehouseId: WarehouseIdDto;
+  simulationRunId: string;
   /** Увеличивается на один за каждый тик в пределах запуска. */
-  tickNumber: number
-}
+  tickNumber: number;
+};
 
 export type SimulationTickEvent = SimulationCursorDto & {
   /** Состояния изменившихся роботов. На тике без изменений массив пуст. */
-  changedRobots: RobotTickDto[]
-}
+  changedRobots: RobotTickDto[];
+};
 
 export type SimulationSnapshotEvent = SimulationCursorDto & {
-  robots: RobotSnapshotDto[]
-}
+  robots: RobotSnapshotDto[];
+};
 
 export type ServerToClientEvents = {
-  [SimulationSocketEvent.tick]: (event: SimulationTickEvent) => void
-  [SimulationSocketEvent.snapshot]: (event: SimulationSnapshotEvent) => void
-}
+  [SimulationSocketEvent.tick]: (event: SimulationTickEvent) => void;
+  [SimulationSocketEvent.snapshot]: (event: SimulationSnapshotEvent) => void;
+};

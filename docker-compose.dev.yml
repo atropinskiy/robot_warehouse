@@ -23,7 +23,7 @@ services:
     container_name: nestjs-backend-dev
     pre_start:
       - command: ["pnpm", "exec", "prisma", "generate"]
-      - command: ["pnpm", "exec", "prisma", "db", "push"] 
+      - command: ["pnpm", "exec", "prisma", "db", "push"]
     ports:
       - "4000:3000" # Оставляем прямой доступ для тестов
     environment:
@@ -56,9 +56,6 @@ services:
           target: /app/backend/src
           initial_sync: true
         - path: ./backend/package.json
-          action: rebuild
-          initial_sync: true
-        - path: ./frontend/package.json
           action: rebuild
           initial_sync: true
         - path: ./package.json
@@ -137,9 +134,6 @@ services:
           target: /app/frontend/tsconfig.json
           initial_sync: true
         - path: ./frontend/package.json
-          action: rebuild
-          initial_sync: true
-        - path: ./backend/package.json
           action: rebuild
           initial_sync: true
         - path: ./package.json
