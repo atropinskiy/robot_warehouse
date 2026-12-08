@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=22",
+    "node": ">=22.18",
     "pnpm": ">=9",
     "npm": "please-use-pnpm"
   },

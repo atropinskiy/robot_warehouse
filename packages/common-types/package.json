@@ -2,15 +2,12 @@
   "name": "@robot-warehouse/common-types",
   "private": true,
   "main": "./src/robot.ts",
-  "types": "./index.ts",
+  "types": "./src/robot.ts",
   "dependencies": {
     "@robot-warehouse/type-utils": "workspace:*"
   },
   "exports": {
-    ".": {
-      "types": "./index.ts",
-      "default": "./src/robot.ts"
-    },
+    ".": "./src/robot.ts",
     "./warehouse": "./src/warehouse.ts",
     "./socket": "./src/socket.ts"
   }

@@ -70,12 +70,14 @@ export const RobotState = {
   stopped: 'stopped',
   moving: 'moving',
   paused: 'paused',
-  idle:'idle',
-  atWaypoint:'atWaypoint',
+  idle: 'idle',
+  atWaypoint: 'atWaypoint',
 } as const
 
+export type RobotState = (typeof RobotState)[keyof typeof RobotState]
+
 export type RobotSelfState = {
-  state: typeof RobotState[keyof typeof RobotState]
+  state: RobotState
 }
 
 export const RobotModel = {

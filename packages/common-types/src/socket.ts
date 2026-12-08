@@ -3,7 +3,7 @@ import type {
   RobotDirection,
   RobotIdDto,
   RobotModel,
-  RobotSelfState,
+  RobotState,
 } from './robot'
 import type { WarehouseIdDto } from './warehouse'
 
@@ -14,7 +14,7 @@ export const SimulationSocketEvent = {
 
 export type RobotTickDto = {
   id: RobotIdDto
-  state: RobotSelfState['state']
+  state: RobotState
   lastReachedCell: GridPositionDto
   facingDirection: RobotDirection
 }
