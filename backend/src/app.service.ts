@@ -14,15 +14,15 @@ export class AppService {
   // см robots-example.dto.ts
   private robots: RobotDto[] = [
     { name: 'Mule', batery: 89, role: 'lifter' },
-    { name: 'Lifter', batery: 9, role: 'runner' }
-  ]
+    { name: 'Lifter', batery: 9, role: 'runner' },
+  ];
   getRobots(): RobotDto[] {
-    return this.robots
+    return this.robots;
   }
 
   createRobot(data: RobotDto): RobotDto {
-    this.robots.push(data)
-    return data
+    this.robots.push(data);
+    return data;
   }
   // -----------------------
 }

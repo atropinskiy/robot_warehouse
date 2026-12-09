@@ -1,3 +1,8 @@
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+} from '@robot-warehouse/common-types';
 import { makePosition } from './position';
 import {
   hasWaypoint,
@@ -9,14 +14,16 @@ import type {
   Position,
   RobotCommand,
   RobotContext,
-  RobotId,
   RobotInternalEvent,
 } from './robot.types';
 
-const robotId = 'robot-1' as RobotId;
+const robotId = makeRobotId('robot-1');
 
 const createContext = (route: Position[] = []): RobotContext => ({
   id: robotId,
+  name: 'Robot 1',
+  model: RobotModel.mule,
+  facingDirection: RobotDirection.right,
   position: makePosition(1, 1),
   route,
 });
@@ -42,7 +49,7 @@ describe('isOwnCommand', () => {
     expect(
       isOwnCommand({
         context: createContext(),
-        event: { ...event, robotId: 'robot-2' as RobotId },
+        event: { ...event, robotId: makeRobotId('robot-2') },
       }),
     ).toBe(false);
   });

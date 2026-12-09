@@ -1,10 +1,19 @@
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+  RobotState,
+} from '@robot-warehouse/common-types';
 import { createRobotActor } from './create-robot-actor';
 import { makePosition } from './position';
-import type { RobotId, RobotInput } from './robot.types';
+import type { RobotInput } from './robot.types';
 
 describe('createRobotActor', () => {
   const input: RobotInput = {
-    id: 'robot-1' as RobotId,
+    id: makeRobotId('robot-1'),
+    name: 'Robot 1',
+    model: RobotModel.mule,
+    facingDirection: RobotDirection.right,
     position: makePosition(1, 1),
   };
 
@@ -32,7 +41,7 @@ describe('createRobotActor', () => {
   it('starts in idle and remains active', () => {
     actor.start();
 
-    expect(actor.getSnapshot().value).toBe('idle');
+    expect(actor.getSnapshot().value).toBe(RobotState.idle);
     expect(actor.getSnapshot().status).toBe('active');
   });
 
@@ -41,15 +50,17 @@ describe('createRobotActor', () => {
 
     expect(actor.id).toBe(input.id);
     expect(actor.getSnapshot().context).toEqual({
-      id: input.id,
-      position: { x: 1, y: 1 },
+      ...input,
       route: [],
     });
   });
 
   it('creates independent actors with their own initial contexts', () => {
     const otherInput: RobotInput = {
-      id: 'robot-2' as RobotId,
+      id: makeRobotId('robot-2'),
+      name: 'Robot 2',
+      model: RobotModel.picker,
+      facingDirection: RobotDirection.left,
       position: makePosition(2, 3),
     };
     const otherActor = createRobotActor(otherInput);
@@ -61,13 +72,11 @@ describe('createRobotActor', () => {
       expect(otherActor).not.toBe(actor);
       expect(otherActor.id).toBe(otherInput.id);
       expect(otherActor.getSnapshot().context).toEqual({
-        id: otherInput.id,
-        position: { x: 2, y: 3 },
+        ...otherInput,
         route: [],
       });
       expect(actor.getSnapshot().context).toEqual({
-        id: input.id,
-        position: { x: 1, y: 1 },
+        ...input,
         route: [],
       });
       expect(otherActor.getSnapshot().context.route).not.toBe(

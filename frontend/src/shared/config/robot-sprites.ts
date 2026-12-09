@@ -1,5 +1,4 @@
-export type RobotModel = "mule" | "lifter" | "picker";
-export type RobotDirection = "up" | "down" | "left" | "right";
+import type { RobotDirection, RobotModel } from "@robot-warehouse/common-types";
 
 /** Путь к спрайту из `public/robots`, например `/robots/mule/mule_right.svg`. */
 export function getRobotSpriteSrc(

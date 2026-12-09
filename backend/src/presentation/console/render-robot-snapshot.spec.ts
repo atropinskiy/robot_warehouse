@@ -1,12 +1,20 @@
 import { makePosition } from '../../domain/robot/position';
-import type { RobotId } from '../../domain/robot/robot.types';
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+  RobotState,
+} from '@robot-warehouse/common-types';
 import { renderRobotSnapshot } from './render-robot-snapshot';
 import type { RobotSnapshot } from './render-robot-snapshot';
 
 const createSnapshot = (): RobotSnapshot => ({
-  value: 'idle',
+  value: RobotState.idle,
   context: {
-    id: 'robot-1' as RobotId,
+    id: makeRobotId('robot-1'),
+    name: 'Robot 1',
+    model: RobotModel.mule,
+    facingDirection: RobotDirection.right,
     position: makePosition(1, 1),
     route: [],
   },
@@ -31,15 +39,15 @@ describe('renderRobotSnapshot', () => {
   });
 
   it.each<{ state: RobotSnapshot['value']; symbol: string }>([
-    { state: 'idle', symbol: 'L' },
-    { state: 'atWaypoint', symbol: 'O' },
-    { state: 'moving', symbol: 'O' },
-    { state: 'paused', symbol: 'P' },
-    { state: 'stopped', symbol: 'S' },
+    { state: RobotState.idle, symbol: 'L' },
+    { state: RobotState.atWaypoint, symbol: 'O' },
+    { state: RobotState.moving, symbol: 'O' },
+    { state: RobotState.paused, symbol: 'P' },
+    { state: RobotState.stopped, symbol: 'S' },
   ])('uses $symbol to display the actual $state state', ({ state, symbol }) => {
     const snapshot = createSnapshot();
     snapshot.value = state;
-    if (state !== 'idle' && state !== 'stopped') {
+    if (state !== RobotState.idle && state !== RobotState.stopped) {
       snapshot.context.route = [makePosition(2, 1), makePosition(1, 1)];
     }
 
@@ -53,7 +61,7 @@ describe('renderRobotSnapshot', () => {
 
   it('shows only remaining waypoints and keeps a moving robot at its last reached position', () => {
     const snapshot = createSnapshot();
-    snapshot.value = 'moving';
+    snapshot.value = RobotState.moving;
     snapshot.context.position = makePosition(2, 1);
     snapshot.context.route = [
       makePosition(2, 2),

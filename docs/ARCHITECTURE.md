@@ -27,7 +27,7 @@ Layout {
   width, height
   obstacles: {x,y}[]         // непроходимые клетки
   stations:  {id, name, x, y, kind?}[]   // проходимая клетка, робот встаёт на неё
-  robots:    {id, name, x, y}[]          // стартовые позиции (spawn)
+  robots:    {id, name, model, facingDirection, x, y}[] // конфигурация роботов при запуске
 }
 ```
 - Хранение: `Warehouse.layout` — **JSONB** + `layoutVersion` в Postgres. Сохраняется целиком
@@ -69,7 +69,7 @@ client ─WS/HTTP─> любой инстанс ── проверка прав
                       ▼
           инстанс-владелец (держит lease  wh:{id}:lock)
              SimulationRunner: setInterval(tick) → engine.step()
-                      ├─ diff {seq, robots, tasks, events} → socket.io room wh:{id} (redis adapter → все инстансы)
+                      ├─ simulation.tick {warehouseId, simulationRunId, tickNumber, changedRobots} → socket.io room wh:{id} (redis adapter → все инстансы)
                       ├─ снапшот → Redis  wh:{id}:snapshot (каждый тик)
                       ├─ задания/события → Postgres (батчами, не каждое движение)
                       └─ проблемы → BullMQ (telegram, дедуп по jobId)
@@ -78,7 +78,8 @@ client ─WS/HTTP─> любой инстанс ── проверка прав
   Lease не взят → команда пересылается владельцу через pub/sub.
 - **Падение инстанса**: lease истекает; watchdog при старте/по крону помечает `RUNNING` без lease
   как `INTERRUPTED` (карта и история в БД остаются) — соответствует ТЗ.
-- **Переподключение**: join комнаты → сервер шлёт снапшот из Redis с `seq`, клиент отбрасывает diff с `seq ≤ snapshot.seq`.
+- **Переподключение**: после входа в комнату сервер отправляет `simulation.snapshot` из Redis. Клиент отбрасывает пакеты того же запуска с `tickNumber ≤ snapshot.tickNumber`. При пропуске тика клиент запрашивает новый снимок.
+- **Данные робота**: симуляция передаёт в машину имя, модель и начальное направление из конфигурации робота. При начале движения машина обновляет направление по следующей клетке. Сокет-пакеты получают последние координаты и направление из снимка машины.
 - **Идемпотентность**: `clientRequestId` в создании задания + unique-индекс.
 - **BullMQ** только для ИИ и уведомлений; Telegram-дедуп: `jobId = wh:problem:entity` + TTL-ключ.
 - Модули Nest: `auth`, `users`, `warehouses` (CRUD, members, layout), `simulation` (runner, gateway,

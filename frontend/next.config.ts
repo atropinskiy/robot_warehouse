@@ -4,6 +4,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["@robot-warehouse/common-types"],
   ...(apiProxyTarget && {
     async rewrites() {
       return [

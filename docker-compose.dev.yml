@@ -23,7 +23,7 @@ services:
     container_name: nestjs-backend-dev
     pre_start:
       - command: ["pnpm", "exec", "prisma", "generate"]
-      - command: ["pnpm", "exec", "prisma", "db", "push"] 
+      - command: ["pnpm", "exec", "prisma", "db", "push"]
     ports:
       - "4000:3000" # Оставляем прямой доступ для тестов
     environment:
@@ -58,7 +58,19 @@ services:
         - path: ./backend/package.json
           action: rebuild
           initial_sync: true
-        - path: ./backend/pnpm-lock.yaml
+        - path: ./package.json
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-lock.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-workspace.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/common-types
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/typeUtils
           action: rebuild
           initial_sync: true
         - path: ./backend/Dockerfile
@@ -124,10 +136,19 @@ services:
         - path: ./frontend/package.json
           action: rebuild
           initial_sync: true
-        - path: ./frontend/pnpm-lock.yaml
+        - path: ./package.json
           action: rebuild
           initial_sync: true
-        - path: ./frontend/pnpm-workspace.yaml
+        - path: ./pnpm-lock.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./pnpm-workspace.yaml
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/common-types
+          action: rebuild
+          initial_sync: true
+        - path: ./packages/typeUtils
           action: rebuild
           initial_sync: true
         - path: ./frontend/Dockerfile

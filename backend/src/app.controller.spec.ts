@@ -2,6 +2,11 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
+jest.mock('@nestjs/swagger', () => ({
+  ApiCreatedResponse: () => () => undefined,
+  ApiOkResponse: () => () => undefined,
+}));
+
 describe('AppController', () => {
   let appController: AppController;
 

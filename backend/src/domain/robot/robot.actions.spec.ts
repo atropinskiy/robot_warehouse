@@ -1,16 +1,19 @@
+import {
+  makeRobotId,
+  RobotDirection,
+  RobotModel,
+} from '@robot-warehouse/common-types';
 import { makePosition } from './position';
 import { assignRoute, clearRoute, reachWaypoint } from './robot.actions';
-import type {
-  Position,
-  RobotCommand,
-  RobotContext,
-  RobotId,
-} from './robot.types';
+import type { Position, RobotCommand, RobotContext } from './robot.types';
 
-const robotId = 'robot-1' as RobotId;
+const robotId = makeRobotId('robot-1');
 
 const createContext = (route: Position[] = []): RobotContext => ({
   id: robotId,
+  name: 'Robot 1',
+  model: RobotModel.mule,
+  facingDirection: RobotDirection.right,
   position: makePosition(1, 1),
   route,
 });
@@ -40,8 +43,7 @@ describe('assignRoute', () => {
     const result = assignRoute({ context, event });
 
     expect(result).toEqual({
-      id: robotId,
-      position: makePosition(1, 1),
+      ...context,
       route: [makePosition(2, 1), makePosition(1, 1)],
     });
     expect(result).not.toBe(context);
@@ -75,7 +77,7 @@ describe('reachWaypoint', () => {
       const result = reachWaypoint({ context });
 
       expect(result).toEqual({
-        id: robotId,
+        ...context,
         position: expectedPosition,
         route: expectedRoute,
       });
@@ -101,8 +103,7 @@ describe('clearRoute', () => {
     const result = clearRoute({ context });
 
     expect(result).toEqual({
-      id: robotId,
-      position: makePosition(1, 1),
+      ...context,
       route: [],
     });
     expect(result).not.toBe(context);
