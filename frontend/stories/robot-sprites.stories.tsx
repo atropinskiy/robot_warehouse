@@ -1,31 +1,32 @@
+import { RobotDirection, RobotModel } from "@robot-warehouse/common-types";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, Heading, Text } from "@/shared/ui";
 
 const robots = [
   {
-    id: "mule",
+    id: RobotModel.mule,
     name: "Мул",
     description:
       "Низкий робот с подъёмной платформой. Перевозит грузы между станциями.",
   },
   {
-    id: "lifter",
+    id: RobotModel.lifter,
     name: "Штабелёр",
     description: "Погрузчик с мачтой и вилами для тяжёлых паллет.",
   },
   {
-    id: "picker",
+    id: RobotModel.picker,
     name: "Сборщик",
     description: "Робот с манипуляторами и экраном для штучного отбора.",
   },
 ] as const;
 
 const directions = [
-  { id: "up", label: "Вверх" },
-  { id: "right", label: "Вправо" },
-  { id: "down", label: "Вниз" },
-  { id: "left", label: "Влево" },
+  { id: RobotDirection.up, label: "Вверх" },
+  { id: RobotDirection.right, label: "Вправо" },
+  { id: RobotDirection.down, label: "Вниз" },
+  { id: RobotDirection.left, label: "Влево" },
 ] as const;
 
 const meta = { title: "UI Kit/Спрайты роботов" } satisfies Meta;

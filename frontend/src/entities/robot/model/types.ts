@@ -1,14 +1,12 @@
+import type { RobotBase, RobotState } from "@robot-warehouse/common-types";
 import type { RobotDirection, RobotModel } from "@/shared/config";
 
-/** Состояния робота из ТЗ. */
-export type RobotStatus = "free" | "busy" | "waiting" | "broken";
+export type RobotStatus = RobotState;
 
-export type Robot = {
-  id: string;
+export type Robot = RobotBase & {
   name: string;
   model: RobotModel;
   direction: RobotDirection;
-  position: { x: number; y: number };
   status: RobotStatus;
   /** Короткое пояснение: текущий маршрут или причина ожидания. */
   note: string;

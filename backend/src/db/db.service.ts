@@ -44,7 +44,7 @@ export class DbService
     this.logger.log('Prisma disconnected from database');
   }
 
-  async enableShutdownHooks(app: INestApplication): Promise<void> {
+  enableShutdownHooks(app: INestApplication): void {
     process.on('beforeExit', () => {
       void app.close();
     });

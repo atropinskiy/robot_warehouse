@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { DbService } from './db/db.service';
 import { ConfigService } from '@nestjs/config';
@@ -11,7 +12,6 @@ async function bootstrap() {
   const logger = new Logger('Bootstrap');
   const prisma = app.get(DbService);
   const config = app.get(ConfigService);
-  const cookieParser = require('cookie-parser');
 
   app.enableCors({
     origin: config.get<string>('CORS_ORIGIN') || 'http://localhost:5173',
@@ -19,7 +19,7 @@ async function bootstrap() {
   });
   app.use(cookieParser());
   app.enableShutdownHooks();
-  await prisma.enableShutdownHooks(app);
+  prisma.enableShutdownHooks(app);
 
   app.useGlobalPipes(
     new ValidationPipe({

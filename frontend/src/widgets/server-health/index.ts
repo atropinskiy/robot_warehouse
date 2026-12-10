@@ -1,2 +1,5 @@
 export { ServerHealth } from "./ui/server-health";
-export { ServerHealthView } from "./ui/server-health-view";
+export {
+  ServerHealthView,
+  type ServerHealthViewProps,
+} from "./ui/server-health-view";

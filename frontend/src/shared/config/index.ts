@@ -1,6 +1,3 @@
 export { routes, type AppRoute } from "./routes";
-export {
-  getRobotSpriteSrc,
-  type RobotDirection,
-  type RobotModel,
-} from "./robot-sprites";
+export { getRobotSpriteSrc } from "./robot-sprites";
+export type { RobotDirection, RobotModel } from "@robot-warehouse/common-types";

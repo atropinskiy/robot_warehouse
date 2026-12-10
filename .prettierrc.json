@@ -1,0 +1,21 @@
+{
+  "trailingComma": "all",
+  "overrides": [
+    {
+      "files": ["backend/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}"],
+      "options": {
+        "singleQuote": true
+      }
+    },
+    {
+      "files": ["frontend/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}"],
+      "options": {
+        "singleQuote": false
+      }
+    },
+    {
+      "files": ["**/*.md"],
+      "excludeFiles": ["**/*.md"]
+    }
+  ]
+}

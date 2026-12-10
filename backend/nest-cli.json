@@ -8,10 +8,7 @@
       {
         "name": "@nestjs/swagger",
         "options": {
-          "dtoFileNameSuffix": [
-            ".dto.ts",
-            ".entity.ts"
-          ],
+          "dtoFileNameSuffix": [".dto.ts", ".entity.ts"],
           "classValidatorShim": true,
           "introspectComments": true,
           "skipAutoHttpCode": true,

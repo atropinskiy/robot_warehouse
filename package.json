@@ -6,22 +6,26 @@
     "prepare": "husky",
     "docker:dev": "docker compose -f docker-compose.dev.yml up --build --watch",
     "docker:up": "docker compose -f docker-compose.dev.yml up --build -d",
-    "docker:down": "docker compose -f docker-compose.dev.yml down"
+    "docker:down": "docker compose -f docker-compose.dev.yml down",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.0"
+    "lint-staged": "^17.0.0",
+    "prettier": "3.10.1"
   },
   "lint-staged": {
     "frontend/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts}": [
       "pnpm --dir frontend run lint:fix",
-      "pnpm --dir frontend exec prettier --write"
+      "pnpm exec prettier --write"
     ],
-    "frontend/**/*.{css,html,json,md,yaml,yml}": "pnpm --dir frontend exec prettier --write",
+    "frontend/**/*.{css,html,json,md,yaml,yml}": "pnpm exec prettier --write",
     "backend/{src,apps,libs,test}/**/*.ts": [
       "pnpm --dir backend exec eslint --fix",
-      "pnpm --dir backend exec prettier --write"
+      "pnpm exec prettier --write"
     ],
-    "backend/**/!(pnpm-lock|skills-lock).{json,md,yaml,yml}": "pnpm --dir backend exec prettier --write"
+    "backend/**/!(pnpm-lock|skills-lock).{json,md,yaml,yml}": "pnpm exec prettier --write",
+    "packages/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts,css,html,json,md,yaml,yml}": "pnpm exec prettier --write",
+    "*.{css,html,json,md,yaml,yml}": "pnpm exec prettier --write"
   }
 }
