@@ -19,7 +19,7 @@ async function bootstrap() {
   });
   app.use(cookieParser());
   app.enableShutdownHooks();
-  await prisma.enableShutdownHooks(app);
+  prisma.enableShutdownHooks(app);
 
   app.useGlobalPipes(
     new ValidationPipe({
