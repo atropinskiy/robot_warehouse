@@ -11,6 +11,7 @@ export const routes = {
   members: "/members",
   assistant: "/assistant",
   settings: "/settings",
+  statistics: "/statistics",
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];
