@@ -69,3 +69,34 @@ NEXT_PUBLIC_API_URL=/api
 ## Зависимости
 
 Изменения `package.json` или `pnpm-lock.yaml` автоматически пересобирают соответствующий образ. Для изменения зависимостей отредактируйте манифесты в `frontend/` или `backend/` и дождитесь завершения пересборки в Compose Watch.
+
+## Production
+
+Создайте `.env` в корне проекта и задайте обязательные переменные:
+
+```text
+POSTGRES_USER
+POSTGRES_PASSWORD
+POSTGRES_DB
+DATABASE_URL
+JWT_SECRET
+JWT_REFRESH_SECRET
+FRONTEND_URL
+CORS_ORIGIN
+```
+
+`DATABASE_URL` должен подключаться к хосту `db` внутри Compose-сети, например:
+`postgresql://<user>:<url-encoded-password>@db:5432/<database>?schema=public`.
+`FRONTEND_URL` и `CORS_ORIGIN` задайте как публичный HTTPS-origin приложения.
+Не используйте dev-секреты из примера выше.
+
+Запуск:
+
+```shell
+docker compose -f docker-compose.prod.yml up --build -d
+```
+
+Перед запуском backend отдельный одноразовый контейнер применяет Prisma migrations.
+PostgreSQL и backend не публикуют порты на хосте; наружу открыт только Nginx
+(по умолчанию порт 80, переопределяется через `HTTP_PORT`). Настройте TLS
+на внешнем балансировщике или reverse proxy и направляйте трафик на этот порт.

@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  output: "standalone",
 };
 
 const authToken = process.env.SENTRY_AUTH_TOKEN;
