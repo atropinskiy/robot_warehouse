@@ -9,6 +9,7 @@ const groups = {
     MapEditorIcon: "Редактор карты",
     TasksIcon: "Задания",
     HistoryIcon: "История",
+    StatisticsIcon: "Статистика",
     MembersIcon: "Участники",
     AssistantIcon: "AI-помощник",
     SettingsIcon: "Настройки",
