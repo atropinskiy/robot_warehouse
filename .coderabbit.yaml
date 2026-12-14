@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Конфигурация CodeRabbit для Robot Warehouse.
+# Справочник: https://docs.coderabbit.ai/reference/configuration
+
+language: ru-RU
+
+tone_instructions: >-
+  Пиши по-русски, кратко и по делу. Учебный проект: объясняй, почему это проблема,
+  и предлагай конкретное исправление. Не придирайся к стилю, который проверяют
+  ESLint и Prettier.
+
+reviews:
+  profile: assertive
+
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  changed_files_summary: true
+  sequence_diagrams: true
+  poem: false
+  in_progress_fortune: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    # Работа идёт через PR в dev (см. docs/CONSTITUTION.md). Без этого
+    # CodeRabbit ревьюит автоматически только PR в ветку по умолчанию (main).
+    base_branches:
+      - "^dev$"
+    ignore_title_keywords:
+      - "WIP"
+      - "[skip review]"
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: >-
+        Заголовок по Conventional Commits: type(scope): описание.
+        Допустимые type: feat, fix, chore, docs, refactor, test, ci, perf, style.
+    description:
+      mode: warning
+
+  # Сгенерированные и неревьюируемые файлы.
+  path_filters:
+    - "!**/pnpm-lock.yaml"
+    - "!frontend/src/shared/api/generated/**"
+    - "!backend/prisma/migrations/**"
+    - "!backend/generated/**"
+    - "!**/*.svg"
+    - "!design/**"
+
+  path_instructions:
+    - path: "backend/src/domain/**"
+      instructions: |
+        Доменная логика симуляции. Требования ТЗ: она отделена от HTTP,
+        WebSocket и БД и тестируется без запуска приложения.
+        - Никаких импортов из @nestjs/*, prisma, socket.io, таймеров и I/O.
+        - Робот — XState-машина: состояние не дублируется в context,
+          переходы только через события, guards без побочных эффектов.
+        - Сверяй поведение со спецификацией в docs/robot-mvp.md и docs/robot.md.
+        - Роботы двигаются только между соседними клетками, без диагоналей;
+          два робота не могут оказаться на одной клетке.
+        - Новая логика должна быть покрыта тестами (*.spec.ts).
+
+    - path: "backend/src/presentation/**"
+      instructions: |
+        Транспортный слой (WebSocket, консоль). Здесь только адаптеры: маппинг
+        доменных снимков в DTO и доставка событий, без бизнес-логики.
+        - Формат событий берётся из @robot-warehouse/common-types/socket.
+        - Проверяй очистку таймеров и подписок при остановке модуля.
+        - Обращай внимание на CORS и авторизацию сокет-подключений.
+
+    - path: "backend/src/**"
+      instructions: |
+        NestJS. Проверяй: валидацию входных DTO (class-validator),
+        Swagger-декораторы у REST-эндпоинтов, отсутствие утечки секретов и
+        чувствительных полей (например, хеша пароля) в ответах и логах,
+        корректную обработку ошибок и проверку ролей (владелец / наблюдатель).
+
+    - path: "backend/prisma/schema.prisma"
+      instructions: |
+        Проверяй индексы под частые запросы, onDelete у связей и то, что изменение
+        схемы сопровождается миграцией.
+
+    - path: "packages/common-types/**"
+      instructions: |
+        Общий контракт фронтенда и бэкенда. Любое изменение типов затрагивает обе
+        стороны: проверь, что обновлены все потребители, и явно отметь ломающие
+        изменения формата сокет-событий и DTO.
+
+    - path: "frontend/src/**"
+      instructions: |
+        Next.js + Feature-Sliced Design (слои app → pages → widgets → features →
+        entities → shared).
+        - Слой может импортировать только из нижележащих слоёв; слайсы одного
+          слоя не импортируют друг друга.
+        - Снаружи слайса импорт только через его публичный API (index.ts).
+        - UI собирается из компонентов shared/ui (shadcn + Tailwind), минимум
+          кастомных стилей по месту.
+        - Zustand: подписка точечными селекторами. Обновление позиции робота
+          не должно перерисовывать всё приложение.
+        - Серверные данные — через TanStack Query, формы — react-hook-form + zod.
+        - Ошибки команд и потеря соединения должны быть видны пользователю.
+        - Подписки на socket.io снимаются при размонтировании.
+
+    - path: "**/*.{spec,test}.{ts,tsx}"
+      instructions: |
+        Тесты проверяют поведение, а не реализацию: полную последовательность
+        шагов и итоговое состояние, а не только конечную координату. Без реальных
+        задержек — логическое время или фейковые таймеры.
+
+    - path: "{docker-compose*.yml,**/Dockerfile,nginx/**}"
+      instructions: |
+        Инфраструктура. Проверяй, что секреты не захардкожены, порты наружу
+        открыты только там, где нужно, а WebSocket проксируется с Upgrade-заголовками.
+
+  tools:
+    eslint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    hadolint:
+      enabled: true
+    yamllint:
+      enabled: true
+    actionlint:
+      enabled: true
+    prismaLint:
+      enabled: true
+    shellcheck:
+      enabled: true
+    # Проект на ESLint + Prettier, Biome дал бы конфликтующие замечания.
+    biome:
+      enabled: false
+    # Документация на русском: эти линтеры дают в основном шум.
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+
+chat:
+  auto_reply: true
