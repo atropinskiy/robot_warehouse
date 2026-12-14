@@ -1,0 +1,30 @@
+language: ru-RU
+
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+
+  high_level_summary: true
+  review_status: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_instructions:
+    - path: "**/*.bsl"
+      instructions: |
+        Это код платформы 1С:Предприятие 8.3.
+        Проверяй:
+        - Ошибки синтаксиса и логики.
+        - Правильность работы с регистрами.
+        - Формирование движений документов.
+        - Проверки остатков товаров.
+        - Расчет себестоимости.
+        - Обработку исключений.
+        - Возможные ошибки типов данных.
+        Не предлагай конструкции,
+        несовместимые с языком 1С.
+
+chat:
+  auto_reply: true
