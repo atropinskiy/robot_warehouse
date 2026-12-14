@@ -1,3 +1,4 @@
+import type { ServerToClientEvents as SimulationServerToClientEvents } from "@robot-warehouse/common-types/socket";
 import type { Socket } from "socket.io-client";
 
 /**
@@ -17,10 +18,9 @@ export interface PongPayload {
 }
 
 /**
- * События от Сервера к Клиенту
+ * События от Сервера к Клиенту — общий контракт с бэкендом
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface ServerToClientEvents {}
+export type ServerToClientEvents = SimulationServerToClientEvents;
 
 /**
  * События от Клиента к Серверу
