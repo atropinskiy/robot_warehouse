@@ -1,0 +1,108 @@
+services:
+  nginx:
+    image: nginx:1.30.9-alpine
+    container_name: nginx-dev
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-80}:80" # Единственная публичная точка входа
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    # для удобства можно хранить переменные в .env в корне проекта
+    # env_file:
+    #   - .env
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.prod
+    container_name: nestjs-backend-dev
+    # ports:
+    #   - "4000:3000" # Оставляем прямой доступ для тестов
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=${DATABASE_URL:-postgresql://user:super_Str0n9_password@db:5432/robots}
+      - PORT=3000
+      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret-change-me}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-dev-jwt-refresh-secret-change-me}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  db-init:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.prod
+      target: builder
+    command:
+      ["pnpm", "exec", "prisma", "db", "push", "--config", "prisma7.config.ts"]
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-postgresql://user:super_Str0n9_password@db:5432/robots}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.prod
+    container_name: nextjs-frontend-dev
+    # Порты наружу НЕ пробрасываем — доступ только через nginx
+    volumes:
+      - /app/frontend/.next
+    environment:
+      - NODE_ENV=production
+      # - WATCHPACK_POLLING=true
+      # URL для серверных запросов (SSR) внутри Docker-сети:
+      - INTERNAL_API_URL=${INTERNAL_API_URL:-http://backend:3000}
+      # URL для клиентских запросов (браузер) — идёт через nginx:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api}
+    # depends_on:
+    #   backend:
+    #     condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  db:
+    image: postgres:18-alpine
+    container_name: postgres-dev
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-super_Str0n9_password}
+      POSTGRES_DB: ${POSTGRES_DB:-robots}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d robots"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

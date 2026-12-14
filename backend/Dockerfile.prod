@@ -1,0 +1,39 @@
+FROM node:26-alpine AS base
+RUN npm install --global pnpm@12.18.0
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY backend/package.json backend/.npmrc ./backend/
+COPY frontend/package.json ./frontend/
+COPY packages/common-types/package.json ./packages/common-types/
+COPY packages/typeUtils/package.json ./packages/typeUtils/
+
+FROM base AS builder
+RUN HUSKY=0 pnpm --filter backend... install --frozen-lockfile
+COPY backend/ ./backend/
+COPY packages/common-types/ ./packages/common-types/
+COPY packages/typeUtils/ ./packages/typeUtils/
+WORKDIR /app/backend
+RUN DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm exec prisma generate --config prisma7.config.ts \
+    && pnpm run build
+
+FROM node:26-alpine AS prod-deps
+RUN npm install --global pnpm@12.18.0
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY backend/package.json backend/.npmrc ./backend/
+COPY frontend/package.json ./frontend/
+COPY packages/common-types/package.json ./packages/common-types/
+COPY packages/typeUtils/package.json ./packages/typeUtils/
+RUN HUSKY=0 pnpm install --prod --filter backend... --frozen-lockfile
+
+FROM node:26-alpine AS production
+ENV NODE_ENV=production PORT=3000
+WORKDIR /app/backend
+COPY --from=prod-deps --chown=node:node /app/node_modules /app/node_modules
+COPY --from=prod-deps --chown=node:node /app/backend/node_modules ./node_modules
+COPY --from=builder --chown=node:node /app/backend/dist ./dist
+COPY --from=builder --chown=node:node /app/backend/generated ./generated
+COPY --from=builder --chown=node:node /app/packages /app/packages
+USER node
+EXPOSE 3000
+CMD ["node", "dist/src/main.js"]

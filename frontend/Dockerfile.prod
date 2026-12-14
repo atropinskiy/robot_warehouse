@@ -1,0 +1,27 @@
+FROM node:26-alpine AS base
+RUN npm install --global pnpm@12.18.0
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY frontend/package.json ./frontend/
+COPY packages/common-types/package.json ./packages/common-types/
+COPY packages/typeUtils/package.json ./packages/typeUtils/
+
+FROM base AS builder
+RUN HUSKY=0 pnpm --filter frontend... install --frozen-lockfile
+COPY frontend/ ./frontend/
+COPY packages/common-types/ ./packages/common-types/
+COPY packages/typeUtils/ ./packages/typeUtils/
+ARG NEXT_PUBLIC_API_URL=/api
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+WORKDIR /app/frontend
+RUN pnpm run build && test -f .next/standalone/frontend/server.js
+
+FROM node:26-alpine AS production
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_PUBLIC_API_URL=/api
+WORKDIR /app
+COPY --from=builder --chown=node:node /app/frontend/.next/standalone ./
+COPY --from=builder --chown=node:node /app/frontend/.next/static ./frontend/.next/static
+COPY --from=builder --chown=node:node /app/frontend/public ./frontend/public
+USER node
+EXPOSE 3000
+CMD ["node", "frontend/server.js"]
