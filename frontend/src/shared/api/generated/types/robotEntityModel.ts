@@ -6,10 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 
-export type RobotDtoRole = typeof RobotDtoRole[keyof typeof RobotDtoRole];
+/**
+ * Модель робота
+ */
+export type RobotEntityModel = typeof RobotEntityModel[keyof typeof RobotEntityModel];
 
 
-export const RobotDtoRole = {
+export const RobotEntityModel = {
+  mule: 'mule',
   lifter: 'lifter',
-  runner: 'runner',
+  picker: 'picker',
 } as const;

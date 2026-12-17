@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { DbModule } from './db/db.module';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './auth/auth.module';
+import { RobotsModule } from './robots/robots.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { AuthModule } from './auth/auth.module';
     DbModule,
     HealthModule,
     AuthModule,
+    RobotsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

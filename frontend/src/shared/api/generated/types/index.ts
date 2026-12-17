@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './createRobotDto';
+export * from './createRobotDtoModel';
 export * from './healthControllerCheck200';
 export * from './healthControllerCheck200Status';
 export * from './healthControllerCheck503';
@@ -13,8 +15,8 @@ export * from './healthControllerCheck503Status';
 export * from './healthControllerCheckDefault';
 export * from './loginDto';
 export * from './registerDto';
-export * from './robotDto';
-export * from './robotDtoRole';
+export * from './robotEntity';
+export * from './robotEntityModel';
 export * from './terminusHealthCheckResult';
 export * from './terminusHealthCheckResultDetails';
 export * from './terminusHealthCheckResultError';

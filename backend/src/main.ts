@@ -35,6 +35,7 @@ async function bootstrap() {
     .setDescription('API платформы управления роботами на симулируемом складе')
     .setVersion('0.1.0')
     .addTag('auth', 'Аутентификация и пользователи')
+    .addTag('robots', 'Роботы')
     .addCookieAuth('access_token')
     .build();
 
