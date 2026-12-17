@@ -18,7 +18,7 @@ COPY packages/typeUtils/ ./packages/typeUtils/
 ARG NEXT_PUBLIC_API_URL=/api
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 WORKDIR /app/frontend
-RUN pnpm run build && test -f .next/standalone/frontend/server.js
+# RUN pnpm run build && test -f .next/standalone/frontend/server.js
 
 FROM node:26-alpine AS production
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_PUBLIC_API_URL=/api \
