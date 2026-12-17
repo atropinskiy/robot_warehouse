@@ -78,16 +78,15 @@ NEXT_PUBLIC_API_URL=/api
 POSTGRES_USER
 POSTGRES_PASSWORD
 POSTGRES_DB
-DATABASE_URL
 JWT_SECRET
 JWT_REFRESH_SECRET
 FRONTEND_URL
 CORS_ORIGIN
 ```
 
-`DATABASE_URL` должен подключаться к хосту `db` внутри Compose-сети, например:
-`postgresql://<user>:<url-encoded-password>@db:5432/<database>?schema=public`.
-`FRONTEND_URL` и `CORS_ORIGIN` задайте как публичный HTTPS-origin приложения.
+`DATABASE_URL` собирается Compose автоматически из `POSTGRES_USER`, `POSTGRES_PASSWORD`
+и `POSTGRES_DB` (хост `db`, порт `5432`). Если в пароле есть спецсимволы, учитывайте
+URL-encoding. `FRONTEND_URL` и `CORS_ORIGIN` задайте как публичный HTTPS-origin приложения.
 Не используйте dev-секреты из примера выше.
 
 Запуск:

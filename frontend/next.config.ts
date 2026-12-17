@@ -4,6 +4,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 const apiProxyTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   transpilePackages: ["@robot-warehouse/common-types"],
   ...(apiProxyTarget && {
     async rewrites() {
@@ -18,6 +19,7 @@ const nextConfig: NextConfig = {
   // проверки сессии на клиенте (auth-гейты в layout'ах).
   cacheComponents: false,
   partialPrefetching: false,
+  enablePrerenderSourceMaps: false,
   agentRules: false,
   turbopack: {
     rules: {
@@ -27,7 +29,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  output: "standalone",
 };
 
 const authToken = process.env.SENTRY_AUTH_TOKEN;
