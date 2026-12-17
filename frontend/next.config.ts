@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   // проверки сессии на клиенте (auth-гейты в layout'ах).
   cacheComponents: false,
   partialPrefetching: false,
+  enablePrerenderSourceMaps: false,
   agentRules: false,
   turbopack: {
     rules: {
