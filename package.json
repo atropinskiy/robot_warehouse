@@ -1,5 +1,6 @@
 {
   "name": "robot-warehouse",
+  "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.18.0",
   "scripts": {
@@ -7,6 +8,9 @@
     "docker:dev": "docker compose -f docker-compose.dev.yml up --build --watch",
     "docker:up": "docker compose -f docker-compose.dev.yml up --build -d",
     "docker:down": "docker compose -f docker-compose.dev.yml down",
+    "version:major": "pnpm version major",
+    "version:minor": "pnpm version minor",
+    "version:patch": "pnpm version patch",
     "format": "prettier --write ."
   },
   "devDependencies": {

@@ -6,6 +6,7 @@
 
 - [Конституция проекта](docs/CONSTITUTION.md)
 - [Архитектура и стек](docs/ARCHITECTURE.md)
+- [Docker и релизы](docs/DOCKER.README.md)
 - [Бэклог задач](tasks.md)
 - [Техническое задание](CONTEXT.md)
 
