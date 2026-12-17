@@ -1,0 +1,33 @@
+FROM node:26-alpine AS base
+RUN npm install --global pnpm@12.18.0
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY frontend/package.json ./frontend/
+COPY packages/common-types/package.json ./packages/common-types/
+COPY packages/typeUtils/package.json ./packages/typeUtils/
+
+FROM base AS builder
+# Next/Turbopack can allocate aggressively; keep V8 heap bounded on small hosts.
+ENV NODE_OPTIONS=--max-old-space-size=1536
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
+    HUSKY=0 pnpm --filter frontend... install --frozen-lockfile --prefer-offline
+COPY frontend/ ./frontend/
+COPY packages/common-types/ ./packages/common-types/
+COPY packages/typeUtils/ ./packages/typeUtils/
+ARG NEXT_PUBLIC_API_URL=/api
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+WORKDIR /app/frontend
+ENV NODE_ENV=production
+RUN pnpm run build
+
+FROM node:26-alpine AS production
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_PUBLIC_API_URL=/api \
+    NODE_OPTIONS=--max-old-space-size=384 NEXT_TELEMETRY_DISABLED=1
+WORKDIR /app
+COPY --from=builder --chown=node:node /app/frontend/.next/standalone ./
+COPY --from=builder --chown=node:node /app/frontend/.next/static ./frontend/.next/static
+COPY --from=builder --chown=node:node /app/frontend/public ./frontend/public
+USER node
+EXPOSE 3000
+CMD ["node", "frontend/server.js"]

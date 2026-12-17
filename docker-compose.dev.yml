@@ -1,6 +1,6 @@
 services:
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30.9-alpine
     container_name: nginx-dev
     ports:
       - "127.0.0.1:${HTTP_PORT:-80}:80" # Единственная публичная точка входа
