@@ -10,7 +10,7 @@ COPY packages/typeUtils/package.json ./packages/typeUtils/
 FROM base AS builder
 # Cap V8 heap so builds fail predictably instead of consuming all host RAM.
 ENV NODE_OPTIONS=--max-old-space-size=1024
-RUN --mount=type=cache,id=pnpm-backend-build,target=/root/.local/share/pnpm/store \
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     HUSKY=0 pnpm --filter backend... install --frozen-lockfile --prefer-offline
 COPY backend/ ./backend/
 COPY packages/common-types/ ./packages/common-types/
@@ -19,16 +19,9 @@ WORKDIR /app/backend
 RUN DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm exec prisma generate --config prisma7.config.ts \
     && pnpm run build
 
-FROM node:26-alpine AS prod-deps
-RUN npm install --global pnpm@12.18.0
+FROM base AS prod-deps
 ENV NODE_OPTIONS=--max-old-space-size=1024
-WORKDIR /app
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY backend/package.json backend/.npmrc ./backend/
-COPY frontend/package.json ./frontend/
-COPY packages/common-types/package.json ./packages/common-types/
-COPY packages/typeUtils/package.json ./packages/typeUtils/
-RUN --mount=type=cache,id=pnpm-backend-prod,target=/root/.local/share/pnpm/store \
+RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     HUSKY=0 pnpm install --prod --filter backend... --frozen-lockfile --prefer-offline
 
 FROM node:26-alpine AS production
@@ -39,6 +32,9 @@ COPY --from=prod-deps --chown=node:node /app/backend/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/backend/dist ./dist
 COPY --from=builder --chown=node:node /app/backend/generated ./generated
 COPY --from=builder --chown=node:node /app/packages /app/packages
+COPY --from=builder --chown=node:node /app/backend/package.json ./package.json
+COPY --from=builder --chown=node:node /app/backend/prisma7.config.ts ./prisma7.config.ts
+COPY --from=builder --chown=node:node /app/backend/prisma ./prisma
 USER node
 EXPOSE 3000
 CMD ["node", "dist/src/main.js"]

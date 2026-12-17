@@ -61,16 +61,10 @@ services:
     restart: unless-stopped
 
   migrate:
-    image: ${MIGRATOR_IMAGE:-robot-warehouse-migrator:latest}
-    build:
-      context: .
-      dockerfile: backend/Dockerfile.prod
-      target: builder
+    image: ${BACKEND_IMAGE:-robot-warehouse-backend:latest}
     command:
       [
-        "pnpm",
-        "exec",
-        "prisma",
+        "./node_modules/.bin/prisma",
         "migrate",
         "deploy",
         "--config",
