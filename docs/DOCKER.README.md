@@ -29,6 +29,14 @@ docker compose -f docker-compose.dev.yml up --build --watch
 docker compose -f docker-compose.dev.yml up --watch
 ```
 
+## Запуск production-режима
+
+```shell
+docker compose -f docker-compose.prod.yml up --build -d
+```
+
+Перед запуском backend сервис `db-init` применяет Prisma schema к базе данных.
+
 Если у пользователя нет доступа к Docker без `sudo`, используйте:
 
 ```shell

@@ -8,6 +8,7 @@ import {
   MapEditorIcon,
   MembersIcon,
   SettingsIcon,
+  StatisticsIcon,
   TasksIcon,
   WarehouseIcon,
 } from "@/shared/icons";
@@ -45,6 +46,7 @@ export const mainNavigation: NavGroup[] = [
         count: MOCK_QUEUED_TASKS,
       },
       { href: routes.history, label: "История", icon: HistoryIcon },
+      { href: routes.statistics, label: "Статистика", icon: StatisticsIcon },
     ],
   },
   {
