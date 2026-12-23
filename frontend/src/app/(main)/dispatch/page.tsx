@@ -1,3 +1,4 @@
+import { CreateRobotForm } from "@/features/create-robot";
 import { Heading, Text } from "@/shared/ui";
 import { RobotList } from "@/widgets/robot-list";
 import type { Metadata } from "next";
@@ -13,7 +14,14 @@ export default function Page() {
       <Text tone="muted" className="mb-6 text-[15px]">
         Карта склада и управление симуляцией в реальном времени.
       </Text>
-      <RobotList />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_640px]">
+        <section>
+          <RobotList />
+        </section>
+        <section>
+          <CreateRobotForm />
+        </section>
+      </div>
     </>
   );
 }
