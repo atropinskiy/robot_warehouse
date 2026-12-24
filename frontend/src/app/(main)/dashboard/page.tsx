@@ -3,6 +3,7 @@ import { routes } from "@/shared/config";
 import { Heading, SectionHeader, Text } from "@/shared/ui";
 import { EventLog } from "@/widgets/event-log";
 import { RobotPanel } from "@/widgets/robot-panel";
+import { ServerHealth } from "@/widgets/server-health";
 import { Stats } from "@/widgets/stats";
 import { WarehouseList } from "@/widgets/warehouse-list";
 
@@ -28,6 +29,18 @@ export default function DashboardPage() {
             link={{ href: routes.warehouses, label: "Все склады" }}
           />
           <WarehouseList />
+
+          <div className="mt-7.5">
+            <Heading
+              as="h2"
+              variant="section"
+              id="server-health"
+              className="mb-3.5"
+            >
+              Состояние сервера
+            </Heading>
+            <ServerHealth />
+          </div>
         </section>
 
         <section aria-labelledby="live-now">
