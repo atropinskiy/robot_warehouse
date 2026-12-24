@@ -7,6 +7,9 @@ import type {
 } from "./robot";
 import type { WarehouseIdDto } from "./warehouse";
 
+/** Длительность одного тика симуляции: за тик робот проходит одну клетку. */
+export const SIMULATION_TICK_MS = 500;
+
 export const SimulationSocketEvent = {
   tick: "simulation.tick",
   snapshot: "simulation.snapshot",
